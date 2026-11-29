@@ -6,7 +6,7 @@ namespace Assets.Game.Platform.Inputs
 {
     public class PlayerInputSystem : MonoBehaviour
     {
-        public event EventHandler OnSelected = delegate { };
+        public event EventHandler<Vector2> OnSelected = delegate { };
 
         public Vector2 Move { get; private set; }
 
@@ -22,7 +22,7 @@ namespace Assets.Game.Platform.Inputs
         public void OnSelect(InputAction.CallbackContext context)
         {
             if (context.canceled)
-                OnSelected?.Invoke(this, EventArgs.Empty);
+                OnSelected?.Invoke(this, Mouse.current.position.ReadValue());
         }
     }
 }

@@ -1,26 +1,27 @@
+using Assets.Game.Core.Pool;
 using UnityEngine;
 
 namespace Assets.Game.Tower
 {
     [CreateAssetMenu(fileName = "so_Tower", menuName = "Tower/Tower Definition")]
-    public class TowerDefinition : ScriptableObject
+    public class TowerDefinition : PoolDefinition
     {
-        [Header("Cost")]
-        [SerializeField, Min(0)] private int _cost;
-        [SerializeField, Range(0.1f, 1f)] private float _sellRatio = 0.8f;
+        [Header("Tower")]
+        [SerializeField] private TowerController _prefab;
+        [SerializeField] private string _displayName;
+        [SerializeField] private Sprite _icon;
+        [SerializeField] private RuntimeAnimatorController _baseAnimatorController;
+        [SerializeField] private TowerTier[] _tiers;
 
-        public int Cost => _cost;
-        public float SellRatio => _sellRatio;
-
-        [Header("Ranged")]
-        [SerializeField, Min(1f)] private float _range = 1;
-        [SerializeField, Min(0.1f)] private float _fireRate = 0.1f;
-
-        public float Range => _range;
-        public float FireRate => _fireRate;
+        public TowerController Prefab => _prefab;
+        public string DisplayName => _displayName;
+        public Sprite Icon => _icon;
+        public RuntimeAnimatorController BaseAnimatorController => _baseAnimatorController;
+        public TowerTier[] Tiers => _tiers;
 
         // TODO: Add damage profile
-        // TODO: Add upgrade tree
-        // TODO: add tags
+        // TODO: Add tags
+
+        public bool HasNextTier(int current) => current + 1 < _tiers.Length;
     }
 }

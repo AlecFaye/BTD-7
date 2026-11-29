@@ -1,3 +1,4 @@
+using Assets.Game.Core.Pool;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -59,7 +60,7 @@ namespace Assets.Game.Presentation.VFX
             {
                 instance = Create();
             }
-            else if (_definition.Overflow == VFXOverflowPolicy.RecycleOldest && _active.Count > 0)
+            else if (_definition.Overflow == OverflowPolicy.RecycleOldest && _active.Count > 0)
             {
                 instance = _active[0];
                 _active.RemoveAt(0);

@@ -12,7 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70805053c411e4d4cbf9fd12720ffbb2, type: 3}
   m_Name: so_Tower_Base
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Tower.RangedTowerDefinition
-  _cost: 100
-  _sellRatio: 0.8
-  _range: 3
-  _fireRate: 0.1
+  _prewarm: 8
+  _maxInstances: 256
+  _overflow: 0
+  _prefab: {fileID: 9095911608975564275, guid: ba6717eacb46e264d8209dc066b079a1, type: 3}
+  _displayName: Base
+  _icon: {fileID: 0}
+  _baseAnimatorController: {fileID: 0}
+  _tiers:
+  - _tierName: I
+    _upgradeCost: 100
+    _refundRatio: 0.8
+    _range: 5
+    _fireRate: 1
+    _damage: 10
+    _projectilePrefab: {fileID: 0}
+    _visualPrefab: {fileID: 0}
+    _animatorOverride: {fileID: 0}
