@@ -1,15 +1,10 @@
+using Assets.Game.Core.Pool;
 using UnityEngine;
 
 namespace Assets.Game.Presentation.SFX
 {
-    public enum SFXOverflowPolicy
-    { 
-        RecycleOldest,
-        DropNew,
-    }
-
     [CreateAssetMenu(fileName = "SFX", menuName = "SFX/SFX Definition")]
-    public class SFXDefinition : ScriptableObject
+    public class SFXDefinition : PoolDefinition
     {
         [Header("Audio Source")]
         [SerializeField] private AudioClip _audioClip;
@@ -35,19 +30,9 @@ namespace Assets.Game.Presentation.SFX
         public Vector2 VolumeRange => _volumeRange;
         public Vector2 PitchRange => _pitchRange;
 
-        [Header("Pool")]
-        [SerializeField, Min(0)] private int _prewarm = 8;
-        [SerializeField, Min(1)] private int _maxInstances = 64;
-        [SerializeField] private SFXOverflowPolicy _overflow = SFXOverflowPolicy.RecycleOldest;
-
-        public int Prewarm => _prewarm;
-        public int MaxInstances => _maxInstances;
-        public SFXOverflowPolicy Overflow => _overflow;
-
-        private void OnValidate()
+        protected override void OnValidate()
         {
-            if (_maxInstances < 1) _maxInstances = 1;
-            if (_prewarm > _maxInstances) _prewarm = _maxInstances;
+            base.OnValidate();
 
             _volumeRange.x = Mathf.Clamp(_volumeRange.x, 0, 1);
             if (_volumeRange.y < _volumeRange.x) _volumeRange.y = _volumeRange.x;

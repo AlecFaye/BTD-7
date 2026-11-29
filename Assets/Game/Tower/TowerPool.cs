@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Assets.Game.Core.Pool;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Assets.Game.Tower
@@ -39,7 +40,7 @@ namespace Assets.Game.Tower
             {
                 instance = Create();
             }
-            else if (_definition.Overflow == TowerOverflowPolicy.RecycleOldest && _active.Count > 0)
+            else if (_definition.Overflow == OverflowPolicy.RecycleOldest && _active.Count > 0)
             {
                 instance = _active[0];
                 _active.RemoveAt(0);

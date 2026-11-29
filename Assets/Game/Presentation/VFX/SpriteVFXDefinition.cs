@@ -1,15 +1,10 @@
+using Assets.Game.Core.Pool;
 using UnityEngine;
 
 namespace Assets.Game.Presentation.VFX
 {
-    public enum VFXOverflowPolicy
-    {
-        RecycleOldest,
-        DropNew,
-    }
-
     [CreateAssetMenu(fileName = "Sprite VFX", menuName = "VFX/Sprite VFX Definition")]
-    public sealed class SpriteVFXDefinition : ScriptableObject
+    public sealed class SpriteVFXDefinition : PoolDefinition
     {
         [Header("Animation")]
         [SerializeField] private Sprite[] _frames;
@@ -47,19 +42,10 @@ namespace Assets.Game.Presentation.VFX
         public bool RandomFlipX => _randomFlipX;
         public bool RandomFlipY => _randomFlipY;
 
-        [Header("Pool")]
-        [SerializeField, Min(0)] private int _prewarm = 8;
-        [SerializeField, Min(1)] private int _maxInstances = 64;
-        [SerializeField] private VFXOverflowPolicy _overflow = VFXOverflowPolicy.RecycleOldest;
-
-        public int Prewarm => _prewarm;
-        public int MaxInstances => _maxInstances;
-        public VFXOverflowPolicy Overflow => _overflow;
-
-        private void OnValidate()
+        protected override void OnValidate()
         {
-            if (_maxInstances < 1) _maxInstances = 1;
-            if (_prewarm > _maxInstances) _prewarm = _maxInstances;
+            base.OnValidate();
+
             if (_scaleRange.y < _scaleRange.x) _scaleRange.y = _scaleRange.x;
             if (_randomRotationRange.y < _randomRotationRange.x) _randomRotationRange.y = _randomRotationRange.x;
         }
