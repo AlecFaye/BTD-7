@@ -48,7 +48,7 @@ namespace Assets.Game.Tower
         private void LateUpdate()
         {
             for (int i = 0; i < _poolList.Count; i++)
-                _poolList[i].Tick();
+                _poolList[i].Tick(Time.deltaTime);
         }
 
         public TowerHandle Play(

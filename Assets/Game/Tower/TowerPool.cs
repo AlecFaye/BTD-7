@@ -56,7 +56,7 @@ namespace Assets.Game.Tower
             return instance;
         }
 
-        public void Tick()
+        public void Tick(float deltaTime)
         {
             int count = _active.Count;
             int write = 0;
@@ -64,7 +64,7 @@ namespace Assets.Game.Tower
             for (int read = 0; read < count; read++)
             {
                 TowerInstance instance = _active[read];
-                if (instance.Tick())
+                if (instance.Tick(deltaTime))
                 {
                     _active[write++] = instance;
                 }

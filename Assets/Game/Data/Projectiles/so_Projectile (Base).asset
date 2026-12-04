@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 240d78830c61bfb4095870d38238554c, type: 3}
+  m_Name: so_Projectile (Base)
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Projectile.ProjectileDefinition
+  _prewarm: 8
+  _maxInstances: 256
+  _overflow: 0
+  _displayName: Base
+  _prefab: {fileID: 5954257221597778553, guid: a7a7500601420684e93539dec60cae0a, type: 3}
+  _maxMoveSpeed: 10
+  _maxHeight: 0.5
+  _trajectoryAnimationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: -2.0181954
+      outSlope: -2.0181954
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.022813678
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _axisCorrectionAnimationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 1
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _projectileSpeedAnimationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -0.6000676
+      outSlope: -0.6000676
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.9961977
+    - serializedVersion: 3
+      time: 0.5
+      value: 0.7
+      inSlope: 0.005153932
+      outSlope: 0.005153932
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.22930573
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0.6012305
+      outSlope: 0.6012305
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.9961977
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
