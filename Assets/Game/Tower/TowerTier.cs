@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Assets.Game.Projectile;
+using UnityEngine;
 
 namespace Assets.Game.Tower
 {
@@ -11,7 +12,7 @@ namespace Assets.Game.Tower
         [SerializeField, Min(0.1f)] private float _range = 5f;
         [SerializeField, Min(0.01f)] private float _fireRate = 1f;
         [SerializeField, Min(0)] private float _damage = 10f;
-        [SerializeField] private GameObject _projectilePrefab; // TODO: Set up base projectile class
+        [SerializeField] private ProjectileDefinition _projectileDefinition;
         [SerializeField] private GameObject _visualPrefab;
         [SerializeField] private AnimatorOverrideController _animatorOverride;
 
@@ -23,7 +24,7 @@ namespace Assets.Game.Tower
         public float Range => _range;
         public float FireRate => _fireRate;
         public float Damage => _damage;
-        public GameObject ProjectilePrefab => _projectilePrefab;
+        public ProjectileDefinition ProjectileDefinition => _projectileDefinition;
         public GameObject VisualPrefab => _visualPrefab;
         public AnimatorOverrideController AnimatorOverride => _animatorOverride;
     }
