@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 4410272985620193014}
   - component: {fileID: 4410272985620193016}
   - component: {fileID: 4410272985620193017}
+  - component: {fileID: 8884512698632575307}
+  - component: {fileID: 7295362067265933383}
   m_Layer: 0
   m_Name: pf_Player
   m_TagString: Player
@@ -168,7 +170,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 89f453cce89a42d09ea1bf414a8e872f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Player.PlayerMovement
   _definition: {fileID: 11400000, guid: 7a01988a18084361987602ffae62d2f9, type: 2}
 --- !u!114 &4410272985620193017
@@ -181,7 +183,37 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 77baaa63994e43d797fd2895902de93e, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Player.PlayerController
   input: {fileID: 0}
   movement: {fileID: 4410272985620193016}
+  _meleeAttack: {fileID: 8884512698632575307}
+  _aimCamera: {fileID: 0}
+--- !u!114 &8884512698632575307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4410272985620193010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ad996eb1cd9945aea812fc6058b48d49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Player.PlayerMeleeAttack
+  _definition: {fileID: 11400000, guid: 7a01988a18084361987602ffae62d2f9, type: 2}
+--- !u!114 &7295362067265933383
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4410272985620193010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 850d1dcf40fa46f08e6ab341117fe8be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Player.PlayerMeleeHitboxVisual
+  _meleeAttack: {fileID: 8884512698632575307}
+  _highlightColor: {r: 1, g: 0.2, b: 0.2, a: 0.4}
+  _sortingOrder: 11

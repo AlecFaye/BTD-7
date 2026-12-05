@@ -40,6 +40,10 @@ using UnityEngine.Serialization;
 
 Some code in the repo still has private fields without the `_` prefix. When renaming those fields, add `[FormerlySerializedAs]` so no scene or prefab loses its values.
 
+### Meta files
+
+Never create or edit `.meta` files by hand. Write only the script or asset and let the Unity Editor generate its `.meta` and GUID. Hand-written GUIDs can clash with the one Unity already assigned and cause "Internal error - unexpected guid mismatch". To put a new script on a prefab or in a scene, add the component in the Inspector, or wait until Unity has generated the `.meta` and use the GUID from it.
+
 ### Structure
 
 - Namespaces follow the folder path: `Assets/Game/Player/PlayerMovement.cs` → `namespace Assets.Game.Player`.
