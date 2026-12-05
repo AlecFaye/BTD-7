@@ -37,6 +37,8 @@ namespace Assets.Game.Tower
         {
             _definition = definition;
             _currentTowerTierIndex = 0;
+            _shootTimer = 0f;
+            
             _currentTowerTier = _definition.Tiers[_currentTowerTierIndex];
             _targetingStrategyType = _definition.DefaultTargetingStrategyType;
 
