@@ -1,4 +1,5 @@
-﻿using Assets.Game.Core.Utilities;
+﻿using Assets.Game.Core.Targeting;
+using Assets.Game.Core.Utilities;
 using Assets.Game.Enemy;
 using Assets.Game.Projectile;
 using System.Collections.Generic;
@@ -10,8 +11,6 @@ namespace Assets.Game.Tower
     {
         public int Generation { get; private set; }
 
-        // Used to see when to move the troop back to inactive
-        // TODO: Change this to see if they are alive
         public bool IsActive => _controller != null && _controller.transform.gameObject.activeSelf; 
 
         private readonly TowerController _controller; 
@@ -20,17 +19,26 @@ namespace Assets.Game.Tower
         private TowerTier _currentTowerTier;
         private int _currentTowerTierIndex = 0;
         private float _shootTimer;
+        private TargetingStrategyType _targetingStrategyType;
 
         public TowerInstance(TowerController controller)
         {
             _controller = controller;
         }
 
+        public void SetTargetingStrategy(TargetingStrategyType targetingStrategyType)
+        {
+            _targetingStrategyType = targetingStrategyType;
+        }
+
+        #region Pool
+
         public void Begin(TowerDefinition definition, Vector3 position)
         {
             _definition = definition;
             _currentTowerTierIndex = 0;
             _currentTowerTier = _definition.Tiers[_currentTowerTierIndex];
+            _targetingStrategyType = _definition.DefaultTargetingStrategyType;
 
             Generation++;
 
@@ -51,7 +59,7 @@ namespace Assets.Game.Tower
             if (_shootTimer <= 0)
             {
                 // Find closest target
-                IDamageable damageable = Registry<IDamageable>.Get(GetClosest);
+                IDamageable damageable = Registry<IDamageable>.Get(GetSelectionStrategy(_targetingStrategyType));
                 if (damageable != null)
                 {
                     ProjectileManager.Instance.Play(_currentTowerTier.ProjectileDefinition, _controller.transform.position, damageable.GetTransform());
@@ -80,6 +88,20 @@ namespace Assets.Game.Tower
             _definition = null;
         }
 
+        #endregion
+
+        #region Targeting Strategies
+
+        private SelectionStrategy<IDamageable> GetSelectionStrategy(TargetingStrategyType targetingStrategyType)
+        {
+            return targetingStrategyType switch
+            {
+                TargetingStrategyType.Closest => GetClosest,
+                TargetingStrategyType.Farthest => GetFarthest,
+                _ => GetClosest,
+            };
+        }
+
         private IDamageable GetClosest(IEnumerable<IDamageable> candidates)
         {
             IDamageable closest = null;
@@ -99,5 +121,27 @@ namespace Assets.Game.Tower
 
             return closest;
         }
+
+        private IDamageable GetFarthest(IEnumerable<IDamageable> candidates)
+        {
+            IDamageable farthest = null;
+            float maxDistance = float.MinValue;
+
+            foreach (IDamageable candidate in candidates)
+            {
+                if (candidate == null) continue;
+
+                float distance = Vector3.Distance(_controller.transform.position, candidate.GetTransform().position);
+                if (distance <= _currentTowerTier.Range && distance > maxDistance)
+                {
+                    maxDistance = distance;
+                    farthest = candidate;
+                }
+            }
+
+            return farthest;
+        }
+
+        #endregion
     }
 }

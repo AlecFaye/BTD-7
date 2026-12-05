@@ -23,7 +23,7 @@ MonoBehaviour:
   - _tierName: I
     _upgradeCost: 100
     _refundRatio: 0.8
-    _range: 15
+    _range: 10
     _fireRate: 1
     _damage: 10
     _projectileDefinition: {fileID: 11400000, guid: 0803e968dce8d994e80fe9137ce970bd, type: 2}

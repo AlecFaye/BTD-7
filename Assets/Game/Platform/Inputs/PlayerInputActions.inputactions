@@ -92,7 +92,7 @@
                 {
                     "name": "",
                     "id": "9adb4403-f845-434f-82d9-4b5cd55ee11b",
-                    "path": "<Mouse>/leftButton",
+                    "path": "<Mouse>/rightButton",
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse",
