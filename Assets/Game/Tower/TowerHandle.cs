@@ -1,4 +1,6 @@
-﻿namespace Assets.Game.Tower
+﻿using Assets.Game.Core.Targeting;
+
+namespace Assets.Game.Tower
 {
     public readonly struct TowerHandle
     {
@@ -11,12 +13,12 @@
             _generation = _instance.Generation;
         }
 
-        public bool IsActive => _instance != null && _instance.Generation == _generation && _instance.IsActive;
-    
-        public void Stop()
+        public void SetTargetingStrategy(TargetingStrategyType targetingStrategyType)
         {
-            if (IsActive)
-                _instance.Stop();
+            if (_instance == null)
+                throw new System.Exception("The TowerInstance is not set up.");
+
+            _instance.SetTargetingStrategy(targetingStrategyType);
         }
     }
 }
