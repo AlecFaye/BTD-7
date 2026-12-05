@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 4410272985620193012}
   - component: {fileID: 4410272985620193013}
   - component: {fileID: 4410272985620193014}
-  - component: {fileID: 4410272985620193015}
   - component: {fileID: 4410272985620193016}
   - component: {fileID: 4410272985620193017}
   m_Layer: 0
@@ -159,19 +158,6 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
---- !u!114 &4410272985620193015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4410272985620193010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3ba6f15dd774477a911601279321df51, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Platform.Inputs.PlayerMoveInput
-  actions: {fileID: -944628639613478452, guid: b1a77919c030dc848a3138d8673861d7, type: 3}
 --- !u!114 &4410272985620193016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -184,7 +170,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89f453cce89a42d09ea1bf414a8e872f, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Player.PlayerMovement
-  moveSpeed: 5
+  _definition: {fileID: 11400000, guid: 7a01988a18084361987602ffae62d2f9, type: 2}
 --- !u!114 &4410272985620193017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197,5 +183,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 77baaa63994e43d797fd2895902de93e, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Player.PlayerController
-  input: {fileID: 4410272985620193015}
+  input: {fileID: 0}
   movement: {fileID: 4410272985620193016}

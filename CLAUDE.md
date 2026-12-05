@@ -8,7 +8,7 @@ A 2D tower defense game made in Unity 6 (6000.3) with URP 2D and the Input Syste
 
 | Kind | Style | Example |
 |---|---|---|
-| Private and protected fields, including `[SerializeField]` fields | camelCase, **no `_` prefix** | `private float moveSpeed;` |
+| Private and protected fields, including `[SerializeField]` fields | `_` + camelCase | `private float _moveSpeed;` |
 | Public fields and properties | PascalCase | `public float MoveSpeed { get; set; }` |
 | Methods (any access level) | PascalCase | `public void SetDirection(...)`, `private void Awake()` |
 | Classes, structs, interfaces, enums | PascalCase. Interfaces start with `I` | `PlayerMovement`, `IDamageable` |
@@ -16,18 +16,16 @@ A 2D tower defense game made in Unity 6 (6000.3) with URP 2D and the Input Syste
 | Parameters and local variables | camelCase | `Vector2 direction` |
 | Events | PascalCase, named `On...` | `public event EventHandler<Vector2> OnSelected;` |
 
-Do **not** prefix private fields with `_` (not `_moveSpeed`, not `m_moveSpeed`).
-
-Because private fields and parameters are both camelCase, they can share a name. When a parameter has the same name as a field, write `this.` for the field. Without it the assignment goes to the parameter and silently does nothing:
+Prefix private and protected fields with just `_` (`_moveSpeed`). Never use `m_` (not `m_moveSpeed`).
 
 ```csharp
 public void SetDirection(Vector2 direction)
 {
-    this.direction = Vector2.ClampMagnitude(direction, 1f);
+    _direction = Vector2.ClampMagnitude(direction, 1f);
 }
 ```
 
-Don't name a field after a member that `MonoBehaviour` or `Component` already has, such as `rigidbody`, `collider`, `renderer`, `camera`, `transform` or `name`. Use something like `body` or `spriteRenderer` instead.
+Don't name a field after a member that `MonoBehaviour` or `Component` already has, such as `rigidbody`, `collider`, `renderer`, `camera`, `transform` or `name`. Use something like `_body` or `_spriteRenderer` instead.
 
 ### Renaming serialized fields
 
@@ -36,11 +34,11 @@ Unity stores `[SerializeField]` and public fields by name in scenes, prefabs and
 ```csharp
 using UnityEngine.Serialization;
 
-[FormerlySerializedAs("_moveSpeed")]
-[SerializeField] private float moveSpeed = 5f;
+[FormerlySerializedAs("moveSpeed")]
+[SerializeField] private float _moveSpeed = 5f;
 ```
 
-Some older code in the repo still uses `_` prefixes. When renaming those fields, add `[FormerlySerializedAs]` so no scene or prefab loses its values.
+Some code in the repo still has private fields without the `_` prefix. When renaming those fields, add `[FormerlySerializedAs]` so no scene or prefab loses its values.
 
 ### Structure
 
@@ -48,6 +46,13 @@ Some older code in the repo still uses `_` prefixes. When renaming those fields,
 - One `MonoBehaviour` per file, and the file name matches the class name.
 - Prefer `[SerializeField] private` fields over public fields for Inspector references. Expose read access through a property when other code needs it.
 - Keep input, logic and visuals in separate components. For example, the player is `PlayerMoveInput` (reads input), `PlayerMovement` (moves a `Rigidbody2D` and knows nothing about input) and `PlayerController` (connects the two).
+
+### Comments
+
+- Don't write comments by default. Clear names should explain what the code does.
+- No XML doc comments (`/// <summary>`) on classes, methods, fields or properties.
+- Only comment logic that is genuinely surprising or complex, such as a Unity quirk, a non-obvious workaround or tricky math. Keep it to one short line explaining *why*, not *what*.
+- `[Tooltip]` attributes are fine on serialized fields, since they show in the Inspector.
 
 ## Project layout
 

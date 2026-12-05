@@ -1,40 +1,37 @@
+using Assets.Game.Core.Movement;
 using UnityEngine;
 
 namespace Assets.Game.Player
 {
-    /// <summary>
-    /// Top-down 2D movement. Moves the Rigidbody2D in the direction it is given.
-    /// Knows nothing about input, so anything (player input, AI, cutscenes) can drive it.
-    /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
-    public class PlayerMovement : MonoBehaviour
+    public class PlayerMovement : MovementBehaviour
     {
-        [Tooltip("Movement speed in units per second.")]
-        [SerializeField, Min(0f)] private float moveSpeed = 5f;
+        [SerializeField] private PlayerDefinition _definition;
 
-        private Rigidbody2D body;
-        private Vector2 direction;
-
-        public float MoveSpeed
-        {
-            get => moveSpeed;
-            set => moveSpeed = Mathf.Max(0f, value);
-        }
+        private Rigidbody2D _body;
+        private Vector2 _moveVelocity;
 
         private void Awake()
         {
-            body = GetComponent<Rigidbody2D>();
+            _body = GetComponent<Rigidbody2D>();
+
+            if (_definition == null)
+            {
+                Debug.LogError($"{nameof(PlayerMovement)}: no {nameof(PlayerDefinition)} assigned.", this);
+                enabled = false;
+            }
         }
 
-        /// <summary>Sets the direction to move in. Longer than 1 is clamped, so diagonals are not faster.</summary>
-        public void SetDirection(Vector2 direction)
+        protected override void Move(float deltaTime)
         {
-            this.direction = Vector2.ClampMagnitude(direction, 1f);
-        }
+            Vector2 desiredVelocity = Direction * _definition.MoveSpeed;
+            float rate = desiredVelocity == Vector2.zero ? _definition.Deceleration : _definition.Acceleration;
 
-        private void FixedUpdate()
-        {
-            body.linearVelocity = direction * moveSpeed;
+            _moveVelocity = rate <= 0f
+                ? desiredVelocity
+                : Vector2.MoveTowards(_moveVelocity, desiredVelocity, rate * deltaTime);
+
+            _body.linearVelocity = _moveVelocity;
         }
     }
 }
