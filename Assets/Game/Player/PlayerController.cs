@@ -9,6 +9,10 @@ namespace Assets.Game.Player
         [Tooltip("Leave empty to use the PlayerInputSystem in the scene.")]
         [SerializeField] private PlayerInputSystem input;
         [SerializeField] private MovementBehaviour movement;
+        [SerializeField] private PlayerMeleeAttack _meleeAttack;
+
+        [Tooltip("Camera used to turn the mouse position into a world position. Leave empty to use the main camera.")]
+        [SerializeField] private Camera _aimCamera;
 
         private void Awake()
         {
@@ -27,6 +31,21 @@ namespace Assets.Game.Player
         private void Update()
         {
             movement.SetDirection(input.Move);
+
+            if (_meleeAttack != null && input.AttackPressed)
+            {
+                _meleeAttack.TryAttack(GetAimDirection());
+            }
+        }
+
+        private Vector2 GetAimDirection()
+        {
+            Camera aimCamera = _aimCamera != null ? _aimCamera : Camera.main;
+            if (aimCamera == null)
+                return Vector2.zero;
+
+            Vector2 pointerWorld = aimCamera.ScreenToWorldPoint(input.PointerScreenPosition);
+            return pointerWorld - (Vector2)transform.position;
         }
     }
 }

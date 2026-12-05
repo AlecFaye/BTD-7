@@ -255,6 +255,85 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1001 &467319611
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4410272985620193010, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_Name
+      value: pf_Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193011, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.03322
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193011, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.43189
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193011, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193011, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193011, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193011, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193011, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193011, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193011, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193011, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193012, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_Color.b
+      value: 0.043819427
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193012, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193012, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: m_Color.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410272985620193017, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: input
+      value: 
+      objectReference: {fileID: 1856706901}
+    - target: {fileID: 4410272985620193019, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+      propertyPath: _meleeAttack
+      value: 
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 4410272985620193018, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+    - {fileID: 4410272985620193019, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7eb8da2e4498459daa5898993b7f3d05, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1223,6 +1302,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 68ae73f1-a657-45c7-a5fa-ec1b951ba553
     m_ActionName: 'UI/RightClick[/Mouse/rightButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 5b8f3c2e-7a41-4d6b-9e0f-2c1a8d4e6b73
+    m_ActionName: 'Player/Attack[/Keyboard/space,/Mouse/leftButton]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: Build
@@ -1240,6 +1323,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 60e78223256df874990d7a0766d49550, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Platform.Inputs.PlayerInputSystem
+  _moveActionReference: {fileID: -6538324964225300216, guid: b1a77919c030dc848a3138d8673861d7, type: 3}
+  _attackActionReference: {fileID: 1279963981100347824, guid: b1a77919c030dc848a3138d8673861d7, type: 3}
 --- !u!114 &1856706902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1528,3 +1613,4 @@ SceneRoots:
   - {fileID: 1893781202}
   - {fileID: 429624703}
   - {fileID: 644906497}
+  - {fileID: 467319611}

@@ -23,5 +23,23 @@ namespace Assets.Game.Player
         public float MoveSpeed => _moveSpeed;
         public float Acceleration => _acceleration;
         public float Deceleration => _deceleration;
+
+        [Header("Melee Attack")]
+        [Tooltip("Hitbox size in units. X is how far it reaches forward, Y is how wide it is.")]
+        [SerializeField] private Vector2 _hitboxSize = new(1f, 1.5f);
+
+        [Tooltip("Distance from the player's centre to the hitbox's centre, in units.")]
+        [SerializeField, Min(0f)] private float _hitboxOffset = 1f;
+
+        [Tooltip("Seconds the hitbox stays active after an attack.")]
+        [SerializeField, Min(0f)] private float _hitboxDuration = 0.15f;
+
+        [Tooltip("Seconds between attacks, counted from when the attack starts.")]
+        [SerializeField, Min(0f)] private float _attackCooldown = 0.4f;
+
+        public Vector2 HitboxSize => _hitboxSize;
+        public float HitboxOffset => _hitboxOffset;
+        public float HitboxDuration => _hitboxDuration;
+        public float AttackCooldown => _attackCooldown;
     }
 }
