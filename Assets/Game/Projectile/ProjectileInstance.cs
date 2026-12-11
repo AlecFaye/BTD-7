@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Assets.Game.Hit;
+using UnityEngine;
 
 namespace Assets.Game.Projectile
 {
@@ -47,7 +48,11 @@ namespace Assets.Game.Projectile
 
             // The projectile is close enough to the target, so do something
             if (Vector3.Distance(_controller.transform.position, _target.position) < _distanceToTargetToDestroyProjectile)
+            {
+                foreach (HitDefinition hitDefinition in _definition.HitDefinitions)
+                    hitDefinition.Apply(_target.gameObject, _controller.gameObject, _controller.transform.position);
                 _controller.transform.gameObject.SetActive(false);
+            }
 
             return IsActive;
         }

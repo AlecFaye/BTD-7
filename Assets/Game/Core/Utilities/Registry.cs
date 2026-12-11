@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Assets.Game.Core.Utilities
 {
     public delegate TItem SelectionStrategy<TItem>(IEnumerable<TItem> items);
+    public delegate IEnumerable<TItem> MultiSelectionStrategy<TItem>(IEnumerable<TItem> items);
 
     public static class Registry<TItem>
         where TItem : class
@@ -22,12 +22,7 @@ namespace Assets.Game.Core.Utilities
             return _items.Remove(item);
         }
 
-        public static TItem GetFirst()
-        {
-            return _items.FirstOrDefault();
-        }
-
         public static TItem Get(SelectionStrategy<TItem> strategy) => strategy(_items);
-        public static TItem GetAll(SelectionStrategy<TItem> strategy) => strategy(_items);
+        public static IEnumerable<TItem> GetAll(MultiSelectionStrategy<TItem> strategy) => strategy(_items);
     }
 }

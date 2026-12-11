@@ -19,6 +19,8 @@ MonoBehaviour:
   _prefab: {fileID: 5954257221597778553, guid: a7a7500601420684e93539dec60cae0a, type: 3}
   _maxMoveSpeed: 10
   _maxHeight: 0.5
+  _hitDefinitions:
+  - {fileID: 11400000, guid: 2e4db8315e5e9f34b8be87d845645821, type: 2}
   _trajectoryAnimationCurve:
     serializedVersion: 2
     m_Curve:
