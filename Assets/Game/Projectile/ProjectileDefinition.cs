@@ -1,4 +1,5 @@
 ﻿using Assets.Game.Core.Pool;
+using Assets.Game.Hit;
 using UnityEngine;
 
 namespace Assets.Game.Projectile
@@ -11,11 +12,13 @@ namespace Assets.Game.Projectile
         [SerializeField] private ProjectileController _prefab;
         [SerializeField] private float _maxMoveSpeed;
         [SerializeField] private float _maxHeight;
+        [SerializeField] private HitDefinition[] _hitDefinitions;
 
         public string DisplayName => _displayName;
         public ProjectileController Prefab => _prefab;
         public float MaxMoveSpeed => _maxMoveSpeed;
         public float MaxHeight => _maxHeight;
+        public HitDefinition[] HitDefinitions => _hitDefinitions;
 
         [Header("Movement")]
         [SerializeField] private AnimationCurve _trajectoryAnimationCurve;
