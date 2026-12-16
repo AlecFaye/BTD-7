@@ -30,12 +30,6 @@ namespace Assets.Game.UI
                 Push(_initialScreen.GetType());
         }
 
-        private void Update()
-        {
-            if (Input.GetKeyDown(KeyCode.Escape))
-                Back();
-        }
-
         public T Push<T>(object args = null) where T : UIScreen => (T)Push(typeof(T), args);
 
         public UIScreen Push(Type type, object args = null)

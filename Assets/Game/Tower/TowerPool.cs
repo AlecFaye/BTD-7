@@ -87,7 +87,7 @@ namespace Assets.Game.Tower
 
         private TowerInstance Create()
         {
-            TowerController controller = Object.Instantiate(_definition.Prefab);
+            Tower controller = Object.Instantiate(_definition.Prefab);
             controller.transform.SetParent(_root, false);
             controller.transform.gameObject.SetActive(false);
 

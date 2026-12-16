@@ -15,6 +15,7 @@ namespace Assets.Game.Platform.Inputs
         [SerializeField] private InputActionReference _attackActionReference;
 
         public event EventHandler<Vector2> OnSelected = delegate { };
+        public event EventHandler<Vector2> OnDeselected = delegate { };
 
         private InputAction _moveAction;
         private InputAction _attackAction;
@@ -54,6 +55,12 @@ namespace Assets.Game.Platform.Inputs
         {
             if (context.canceled)
                 OnSelected?.Invoke(this, Mouse.current.position.ReadValue());
+        }
+
+        public void OnDeselect(InputAction.CallbackContext context)
+        {
+            if (context.canceled)
+                OnDeselected?.Invoke(this, Mouse.current.position.ReadValue());
         }
 
         private InputAction FindAction(PlayerInput playerInput, InputActionReference reference, string fallbackPath)

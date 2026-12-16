@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Assets.Game.Core.Events
 { 
@@ -11,8 +12,9 @@ namespace Assets.Game.Core.Events
 
         public static void Raise(T raisedEvent)
         {
-            foreach (IEventBinding<T> binding in _bindings)
+            for (int index = 0; index < _bindings.Count; index++)
             {
+                IEventBinding<T> binding = _bindings.ElementAt(index);
                 binding.OnEvent.Invoke(raisedEvent);
                 binding.OnEventNoArgs.Invoke();
             }
