@@ -12,13 +12,5 @@ namespace Assets.Game.Tower
             _instance = instance;
             _generation = _instance.Generation;
         }
-
-        public void SetTargetingStrategy(TargetingStrategyType targetingStrategyType)
-        {
-            if (_instance == null)
-                throw new System.Exception("The TowerInstance is not set up.");
-
-            _instance.SetTargetingStrategy(targetingStrategyType);
-        }
     }
 }

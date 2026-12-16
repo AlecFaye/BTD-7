@@ -8,9 +8,9 @@ namespace Assets.Game.Tower
     public class TowerDefinition : PoolDefinition
     {
         [Header("Tower")]
-        [SerializeField] private TowerController _prefab;
+        [SerializeField] private Tower _prefab;
 
-        public TowerController Prefab => _prefab;
+        public Tower Prefab => _prefab;
 
         [Header("UI")]
         [SerializeField] private string _displayName;

@@ -7,7 +7,7 @@ namespace Assets.Game.Enemy
     {
         public void TakeDamage(int damage)
         {
-            Debug.Log($"Took {damage} damage");
+
         }
         
         public Transform GetTransform() => transform;
