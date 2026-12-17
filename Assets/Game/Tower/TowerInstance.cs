@@ -261,16 +261,14 @@ namespace Assets.Game.Tower
                         count++;
                 }
 
-                if (count > bestCount || 
-                    (count == bestCount && bestIndex >= 0 && 
-                        Vector3.Distance(_targetPositions[i], _tower.transform.position) < Vector3.Distance(_targetPositions[bestIndex], _tower.transform.position)))
+                if (count > bestCount)
                 {
                     bestCount = count;
                     bestIndex = i;
                 }
             }
 
-            if (bestIndex != 0)
+            if (bestIndex != -1)
                 return _targets[bestIndex];
 
             return null;
