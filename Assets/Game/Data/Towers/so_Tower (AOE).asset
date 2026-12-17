@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70805053c411e4d4cbf9fd12720ffbb2, type: 3}
+  m_Name: so_Tower (AOE)
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Tower.RangedTowerDefinition
+  _prewarm: 8
+  _maxInstances: 256
+  _overflow: 0
+  _prefab: {fileID: 9095911608975564275, guid: ba6717eacb46e264d8209dc066b079a1, type: 3}
+  _displayName: AOE
+  _icon: {fileID: 0}
+  _baseAnimatorController: {fileID: 0}
+  _defaultTargetingStrategyType: 3
+  _availableTargetingStrategies: 010000000200000003000000
+  _tiers:
+  - _tierName: AOE I
+    _upgradeCost: 100
+    _refundRatio: 0.8
+    _range: 10
+    _fireRate: 1
+    _damage: 5
+    _projectileDefinition: {fileID: 11400000, guid: 691d9ae8e040dd8488c3858ae0cfb2b9, type: 2}
+    _visualPrefab: {fileID: 0}
+    _animatorOverride: {fileID: 0}

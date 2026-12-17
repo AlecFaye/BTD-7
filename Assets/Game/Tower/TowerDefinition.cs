@@ -26,13 +26,12 @@ namespace Assets.Game.Tower
 
         [Header("Configuration")]
         [SerializeField] private TargetingStrategyType _defaultTargetingStrategyType = TargetingStrategyType.Closest;
+        [SerializeField] private TargetingStrategyType[] _availableTargetingStrategies;
         [SerializeField] private TowerTier[] _tiers;
 
-        public TowerTier[] Tiers => _tiers;
         public TargetingStrategyType DefaultTargetingStrategyType => _defaultTargetingStrategyType;
-
-        // TODO: Add damage profile
-        // TODO: Add tags
+        public TargetingStrategyType[] AvailableTargetingStategies => _availableTargetingStrategies;
+        public TowerTier[] Tiers => _tiers;
 
         public bool HasNextTier(int current) => current + 1 < _tiers.Length;
     }
