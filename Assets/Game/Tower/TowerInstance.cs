@@ -13,15 +13,23 @@ namespace Assets.Game.Tower
     {
         public int Generation { get; private set; }
 
-        public bool IsActive => _tower != null && _tower.transform.gameObject.activeSelf; 
+        public bool IsActive => _tower != null && _tower.transform.gameObject.activeSelf;
 
-        private readonly Tower _tower; 
+        private const int MAX_TARGETS = 128;
+        private const float RETARGET_INTERVAL = 0.1f;
+        private const float MOST_AREA = 2f;
+
+        private readonly Tower _tower;
+        private readonly Vector3[] _targetPositions = new Vector3[MAX_TARGETS];
+        private readonly IDamageable[] _targets = new IDamageable[MAX_TARGETS];
 
         private TowerDefinition _definition;
         private TowerTier _currentTowerTier;
         private int _currentTowerTierIndex = 0;
+        private TargetingStrategyType _currentTargetingStrategy;
+
         private float _shootTimer;
-        private TargetingStrategyType _targetingStrategyType;
+        private float _nextRetargetTimer;
 
         private readonly EventBinding<TryUpgradeTowerEvent> _tryUpgradeTowerEventBinding;
         private readonly EventBinding<TrySellTowerEvent> _trySellTowerEventBinding;
@@ -48,7 +56,7 @@ namespace Assets.Game.Tower
             _shootTimer = 0f;
             
             _currentTowerTier = _definition.Tiers[_currentTowerTierIndex];
-            _targetingStrategyType = _definition.DefaultTargetingStrategyType;
+            _currentTargetingStrategy = _definition.DefaultTargetingStrategyType;
 
             Generation++;
 
@@ -65,16 +73,20 @@ namespace Assets.Game.Tower
                 return false;
 
             _shootTimer -= deltaTime;
+            _nextRetargetTimer -= deltaTime;
 
-            // Ready to shoot projectile
-            if (_shootTimer <= 0)
+            if (_shootTimer <= 0 && _nextRetargetTimer <= 0)
             {
-                // Find closest target
-                IDamageable damageable = Registry<IDamageable>.Get(GetSelectionStrategy(_targetingStrategyType));
+                IDamageable damageable = Registry<IDamageable>.Get(GetSelectionStrategy(_currentTargetingStrategy));
                 if (damageable != null)
                 {
                     ProjectileManager.Instance.Play(_currentTowerTier.ProjectileDefinition, _tower.transform.position, damageable.GetTransform());
                     _shootTimer = _currentTowerTier.FireRate;
+                    _nextRetargetTimer = 0;
+                }
+                else
+                {
+                    _nextRetargetTimer = RETARGET_INTERVAL;
                 }
             }
 
@@ -116,12 +128,8 @@ namespace Assets.Game.Tower
                 Name = _currentTowerTier.TierName,
                 Range = _currentTowerTier.Range,
                 Damage = _currentTowerTier.Damage,
-                CurrentTargetingStrategy = _targetingStrategyType,
-                AvailableTargetingStrategyList = new TargetingStrategyType[] 
-                { 
-                    TargetingStrategyType.Closest, 
-                    TargetingStrategyType.Farthest 
-                },
+                CurrentTargetingStrategy = _currentTargetingStrategy,
+                AvailableTargetingStrategyList = _definition.AvailableTargetingStategies,
                 HasUpgrade = _definition.HasNextTier(_currentTowerTierIndex),
                 IsUpgradeable = true, // Check if has upgrade and has enough money
                 IsSellable = true,
@@ -164,7 +172,7 @@ namespace Assets.Game.Tower
 
         private void HandleSetTargetStrategyEvent(SetTargetingStrategyEvent e)
         {
-            _targetingStrategyType = e.TargetingStrategy;
+            _currentTargetingStrategy = e.TargetingStrategy;
         }
 
         #endregion
@@ -177,6 +185,7 @@ namespace Assets.Game.Tower
             {
                 TargetingStrategyType.Closest => GetClosest,
                 TargetingStrategyType.Farthest => GetFarthest,
+                TargetingStrategyType.Most => GetMost,
                 _ => GetClosest,
             };
         }
@@ -219,6 +228,50 @@ namespace Assets.Game.Tower
             }
 
             return farthest;
+        }
+
+        private IDamageable GetMost(IEnumerable<IDamageable> candidates)
+        {
+            int currentCount = 0;
+            int bestIndex = -1;
+            int bestCount = 0;
+
+            // Gather enemies in range
+            foreach (IDamageable candidate in candidates)
+            {
+                if (currentCount > MAX_TARGETS)
+                    break;
+
+                Vector3 candidatePosition = candidate.GetTransform().position;
+                if (Vector3.Distance(candidatePosition, _tower.transform.position) <= _currentTowerTier.Range)
+                {
+                    _targetPositions[currentCount] = candidatePosition;
+                    _targets[currentCount] = candidate;
+                    currentCount++;
+                }
+            }
+            
+            // For each enemy, count how many enemies are within the radius
+            for (int i = 0; i < currentCount; i++)
+            {
+                int count = 0;
+                for (int j = 0; j < currentCount; j++)
+                {
+                    if (Vector3.Distance(_targetPositions[i], _targetPositions[j]) <= MOST_AREA)
+                        count++;
+                }
+
+                if (count > bestCount)
+                {
+                    bestCount = count;
+                    bestIndex = i;
+                }
+            }
+
+            if (bestIndex != -1)
+                return _targets[bestIndex];
+
+            return null;
         }
 
         #endregion

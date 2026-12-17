@@ -20,6 +20,7 @@ MonoBehaviour:
   _icon: {fileID: 0}
   _baseAnimatorController: {fileID: 0}
   _defaultTargetingStrategyType: 1
+  _availableTargetingStrategies: 0100000002000000
   _tiers:
   - _tierName: Base I
     _upgradeCost: 100
