@@ -12,9 +12,6 @@ namespace Assets.Game.Player
         [FormerlySerializedAs("input")]
         [SerializeField] private PlayerInputSystem _input;
 
-        [FormerlySerializedAs("movement")]
-        [SerializeField] private Movable _movement;
-
         [SerializeField] private PlayerMeleeAttack _meleeAttack;
 
         [Tooltip("Camera used to turn the mouse position into a world position. Leave empty to use the main camera.")]
@@ -24,8 +21,12 @@ namespace Assets.Game.Player
 
         public PlayerState State { get; private set; } = PlayerState.Idle;
 
+        private IMovable _movement;
+
         private void Awake()
         {
+            _movement = GetComponent<IMovable>();
+
             if (_input == null)
             {
                 _input = FindAnyObjectByType<PlayerInputSystem>();
@@ -33,7 +34,7 @@ namespace Assets.Game.Player
 
             if (_input == null || _movement == null)
             {
-                Debug.LogError($"{nameof(PlayerController)}: needs a {nameof(PlayerInputSystem)} and a {nameof(Movable)}.", this);
+                Debug.LogError($"{nameof(PlayerController)}: needs a {nameof(PlayerInputSystem)}, and an {nameof(IMovable)} on this object.", this);
                 enabled = false;
             }
         }

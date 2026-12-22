@@ -1,0 +1,41 @@
+using UnityEngine;
+
+namespace Assets.Game.Enemy
+{
+    [CreateAssetMenu(fileName = "so_Enemy", menuName = "Enemy/Enemy Definition")]
+    public class EnemyDefinition : ScriptableObject
+    {
+        [Header("UI")]
+        [SerializeField] private string _displayName;
+
+        public string DisplayName => _displayName;
+
+        [Header("Movement")]
+        [Tooltip("Top speed in units per second.")]
+        [SerializeField, Min(0f)] private float _moveSpeed = 1.5f;
+
+        [Tooltip("How fast it speeds up and turns, in units per second squared. 0 means it reaches full speed instantly.")]
+        [SerializeField, Min(0f)] private float _acceleration = 10f;
+
+        [Tooltip("How fast it slows down with no direction, in units per second squared. 0 means it stops instantly.")]
+        [SerializeField, Min(0f)] private float _deceleration = 10f;
+
+        public float MoveSpeed => _moveSpeed;
+        public float Acceleration => _acceleration;
+        public float Deceleration => _deceleration;
+
+        [Header("Displacement")]
+        [Tooltip("Seconds it moves away from the player after being hit, before it chases again.")]
+        [SerializeField, Min(0f)] private float _displacedDuration = 0.4f;
+
+        [Tooltip("Speed it is pushed away at while displaced, in units per second.")]
+        [SerializeField, Min(0f)] private float _displaceSpeed = 4f;
+
+        [Tooltip("Most degrees the push direction can turn left or right at random. 0 pushes straight away from the player.")]
+        [SerializeField, Range(0f, 180f)] private float _displaceAngleVariance = 5f;
+
+        public float DisplacedDuration => _displacedDuration;
+        public float DisplaceSpeed => _displaceSpeed;
+        public float DisplaceAngleVariance => _displaceAngleVariance;
+    }
+}

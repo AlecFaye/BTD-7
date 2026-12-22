@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Assets.Game.Enemy;
 using UnityEngine;
 
 namespace Assets.Game.Player
@@ -7,11 +9,16 @@ namespace Assets.Game.Player
     {
         [SerializeField] private PlayerDefinition _definition;
 
+        [Tooltip("Trigger collider used as the attack hitbox. Enabled only while the attack is active.")]
+        [SerializeField] private BoxCollider2D _hitbox;
+
         public event EventHandler<Vector2> OnAttacked = delegate { };
 
         private Vector2 _attackDirection = Vector2.right;
         private float _cooldownTimer;
         private float _hitboxTimer;
+
+        private readonly HashSet<DisplaceEnemy> _displacedThisAttack = new();
 
         public bool CanAttack => enabled && _cooldownTimer <= 0f;
         public bool IsHitboxActive => _hitboxTimer > 0f;
@@ -21,16 +28,20 @@ namespace Assets.Game.Player
 
         private void Awake()
         {
-            if (_definition == null)
+            if (_definition == null || _hitbox == null)
             {
-                Debug.LogError($"{nameof(PlayerMeleeAttack)}: no {nameof(PlayerDefinition)} assigned.", this);
+                Debug.LogError($"{nameof(PlayerMeleeAttack)}: assign the {nameof(PlayerDefinition)} and the hitbox collider.", this);
                 enabled = false;
+                return;
             }
+
+            _hitbox.isTrigger = true;
+            _hitbox.enabled = false;
         }
 
         private void OnDisable()
         {
-            _hitboxTimer = 0f;
+            EndAttack();
         }
 
         private void Update()
@@ -38,8 +49,14 @@ namespace Assets.Game.Player
             if (_cooldownTimer > 0f)
                 _cooldownTimer -= Time.deltaTime;
 
-            if (_hitboxTimer > 0f)
-                _hitboxTimer -= Time.deltaTime;
+            if (_hitboxTimer <= 0f)
+                return;
+
+            _hitboxTimer -= Time.deltaTime;
+            if (_hitboxTimer <= 0f)
+                EndAttack();
+            else
+                PlaceHitbox();
         }
 
         public bool TryAttack(Vector2 direction)
@@ -50,19 +67,37 @@ namespace Assets.Game.Player
             _attackDirection = direction == Vector2.zero ? Vector2.right : direction.normalized;
             _cooldownTimer = _definition.AttackCooldown;
             _hitboxTimer = _definition.HitboxDuration;
+            _displacedThisAttack.Clear();
+            PlaceHitbox();
+            _hitbox.enabled = true;
 
             OnAttacked?.Invoke(this, _attackDirection);
             return true;
         }
 
-        private void OnDrawGizmos()
+        private void PlaceHitbox()
         {
-            if (_definition == null || !IsHitboxActive)
+            _hitbox.transform.SetPositionAndRotation(HitboxCenter, Quaternion.Euler(0f, 0f, HitboxAngle));
+            _hitbox.offset = Vector2.zero;
+            _hitbox.size = HitboxSize;
+        }
+
+        private void EndAttack()
+        {
+            _hitboxTimer = 0f;
+            if (_hitbox != null)
+                _hitbox.enabled = false;
+        }
+
+        // Unity also sends a child collider's trigger messages to the object with its Rigidbody2D, which is this one.
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+            if (!IsHitboxActive)
                 return;
 
-            Gizmos.color = Color.red;
-            Gizmos.matrix = Matrix4x4.TRS(HitboxCenter, Quaternion.Euler(0f, 0f, HitboxAngle), Vector3.one);
-            Gizmos.DrawWireCube(Vector3.zero, HitboxSize);
+            DisplaceEnemy displaceEnemy = other.GetComponentInParent<DisplaceEnemy>();
+            if (displaceEnemy != null && _displacedThisAttack.Add(displaceEnemy))
+                displaceEnemy.Displace(transform.position);
         }
     }
 }

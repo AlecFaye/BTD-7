@@ -17,5 +17,3 @@ MonoBehaviour:
   _loop: 1
   _frames:
   - {fileID: 6759818930852886160, guid: efbb153206eb4ee41affce9ed4b32c94, type: 3}
-  - {fileID: -5568746734275399381, guid: efbb153206eb4ee41affce9ed4b32c94, type: 3}
-  - {fileID: -614257206872285226, guid: efbb153206eb4ee41affce9ed4b32c94, type: 3}
