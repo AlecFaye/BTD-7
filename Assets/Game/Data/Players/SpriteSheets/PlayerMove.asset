@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c98a5fa3de07854385d768ea94f3dd4, type: 3}
   m_Name: PlayerMove
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Core.Animation.SpriteAnimationClip
-  _sheet: {fileID: 2800000, guid: efbb153206eb4ee41affce9ed4b32c94, type: 3}
+  _sheet: {fileID: 2800000, guid: c87d58edf6399c64aaf9311702b8b5ac, type: 3}
   _framesPerSecond: 10
   _loop: 1
   _frames:
-  - {fileID: 6759818930852886160, guid: efbb153206eb4ee41affce9ed4b32c94, type: 3}
-  - {fileID: -5568746734275399381, guid: efbb153206eb4ee41affce9ed4b32c94, type: 3}
-  - {fileID: -614257206872285226, guid: efbb153206eb4ee41affce9ed4b32c94, type: 3}
+  - {fileID: 6759818930852886160, guid: c87d58edf6399c64aaf9311702b8b5ac, type: 3}
+  - {fileID: -5568746734275399381, guid: c87d58edf6399c64aaf9311702b8b5ac, type: 3}
