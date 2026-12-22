@@ -1,41 +1,81 @@
+using System;
 using Assets.Game.Core.Movement;
 using Assets.Game.Platform.Inputs;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Assets.Game.Player
 {
     public class PlayerController : MonoBehaviour
     {
         [Tooltip("Leave empty to use the PlayerInputSystem in the scene.")]
-        [SerializeField] private PlayerInputSystem input;
-        [SerializeField] private MovementBehaviour movement;
+        [FormerlySerializedAs("input")]
+        [SerializeField] private PlayerInputSystem _input;
+
+        [FormerlySerializedAs("movement")]
+        [SerializeField] private Movable _movement;
+
         [SerializeField] private PlayerMeleeAttack _meleeAttack;
 
         [Tooltip("Camera used to turn the mouse position into a world position. Leave empty to use the main camera.")]
         [SerializeField] private Camera _aimCamera;
 
+        public event EventHandler<PlayerState> OnStateChanged = delegate { };
+
+        public PlayerState State { get; private set; } = PlayerState.Idle;
+
         private void Awake()
         {
-            if (input == null)
+            if (_input == null)
             {
-                input = FindAnyObjectByType<PlayerInputSystem>();
+                _input = FindAnyObjectByType<PlayerInputSystem>();
             }
 
-            if (input == null)
+            if (_input == null || _movement == null)
             {
-                Debug.LogError($"{nameof(PlayerController)}: no {nameof(PlayerInputSystem)} assigned or found in the scene.", this);
+                Debug.LogError($"{nameof(PlayerController)}: needs a {nameof(PlayerInputSystem)} and a {nameof(Movable)}.", this);
                 enabled = false;
             }
         }
 
+        private void OnDisable()
+        {
+            if (_movement != null)
+                _movement.Stop();
+
+            SetState(PlayerState.Idle);
+        }
+
         private void Update()
         {
-            movement.SetDirection(input.Move);
+            if (State == PlayerState.Attack && _meleeAttack.IsHitboxActive)
+                return;
 
-            if (_meleeAttack != null && input.AttackPressed)
-            {
-                _meleeAttack.TryAttack(GetAimDirection());
-            }
+            if (_input.AttackPressed && TryStartAttack())
+                return;
+
+            Vector2 moveInput = _input.Move;
+            _movement.SetDirection(moveInput);
+            SetState(moveInput != Vector2.zero ? PlayerState.Move : PlayerState.Idle);
+        }
+
+        private bool TryStartAttack()
+        {
+            if (_meleeAttack == null || !_meleeAttack.TryAttack(GetAimDirection()))
+                return false;
+
+            _movement.Stop();
+            SetState(PlayerState.Attack);
+            return true;
+        }
+
+        private void SetState(PlayerState state)
+        {
+            if (State == state)
+                return;
+
+            State = state;
+            OnStateChanged?.Invoke(this, state);
         }
 
         private Vector2 GetAimDirection()
@@ -44,7 +84,7 @@ namespace Assets.Game.Player
             if (aimCamera == null)
                 return Vector2.zero;
 
-            Vector2 pointerWorld = aimCamera.ScreenToWorldPoint(input.PointerScreenPosition);
+            Vector2 pointerWorld = aimCamera.ScreenToWorldPoint(_input.PointerScreenPosition);
             return pointerWorld - (Vector2)transform.position;
         }
     }
