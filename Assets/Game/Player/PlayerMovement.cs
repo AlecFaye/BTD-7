@@ -4,34 +4,23 @@ using UnityEngine;
 namespace Assets.Game.Player
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    public class PlayerMovement : MovementBehaviour
+    public class PlayerMovement : Movable
     {
         [SerializeField] private PlayerDefinition _definition;
 
-        private Rigidbody2D _body;
-        private Vector2 _moveVelocity;
+        public override float MaxSpeed => _definition != null ? _definition.MoveSpeed : 0f;
+        protected override float Acceleration => _definition.Acceleration;
+        protected override float Deceleration => _definition.Deceleration;
 
-        private void Awake()
+        protected override void Awake()
         {
-            _body = GetComponent<Rigidbody2D>();
+            base.Awake();
 
             if (_definition == null)
             {
                 Debug.LogError($"{nameof(PlayerMovement)}: no {nameof(PlayerDefinition)} assigned.", this);
                 enabled = false;
             }
-        }
-
-        protected override void Move(float deltaTime)
-        {
-            Vector2 desiredVelocity = Direction * _definition.MoveSpeed;
-            float rate = desiredVelocity == Vector2.zero ? _definition.Deceleration : _definition.Acceleration;
-
-            _moveVelocity = rate <= 0f
-                ? desiredVelocity
-                : Vector2.MoveTowards(_moveVelocity, desiredVelocity, rate * deltaTime);
-
-            _body.linearVelocity = _moveVelocity;
         }
     }
 }
