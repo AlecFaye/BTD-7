@@ -23,6 +23,7 @@ namespace Assets.Game.Enemy
         private DisplaceEnemy _displaceEnemy;
         private EnemyBleedVisual _bleedVisual;
         private EnemyDeathVisual _deathVisual;
+        private EnemyHealthBar _healthBar;
         private float _displacedTimer;
         private IntResourceSystem _health;
 
@@ -34,6 +35,7 @@ namespace Assets.Game.Enemy
             _displaceEnemy = GetComponent<DisplaceEnemy>();
             _bleedVisual = GetComponentInChildren<EnemyBleedVisual>();
             _deathVisual = GetComponentInChildren<EnemyDeathVisual>();
+            _healthBar = GetComponentInChildren<EnemyHealthBar>();
 
             if (_movement == null)
                 Debug.LogWarning($"{nameof(EnemyController)}: no {nameof(IMovable)} found on this object, so it won't move.", this);
@@ -55,6 +57,9 @@ namespace Assets.Game.Enemy
         private void OnEnable()
         {
             _health = new IntResourceSystem(_definition != null ? _definition.MaxHealth : 1);
+            if (_healthBar != null)
+                _healthBar.Bind(_health);
+
             Registry<IDamageable>.TryAdd(this);
         }
 
