@@ -10,6 +10,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f4435ef72020ff47aebe882f65ceee5, type: 3}
-  m_Name: so_Hit_SingleTargetDamage 1
+  m_Name: so_Hit_SingleTargetDamage_1
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Hit.SingleTargetDamageHitDefinition
   _damage: 1

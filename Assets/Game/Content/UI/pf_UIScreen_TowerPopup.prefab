@@ -149,7 +149,7 @@ GameObject:
   - component: {fileID: 1241613686312055126}
   - component: {fileID: 6710210770162054729}
   m_Layer: 5
-  m_Name: pf_UIScreen (Tower Popup)
+  m_Name: pf_UIScreen_TowerPopup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

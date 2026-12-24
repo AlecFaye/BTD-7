@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 542121022161427999}
   - component: {fileID: 9095911608975564275}
   m_Layer: 0
-  m_Name: pf_Tower (Base)
+  m_Name: pf_Tower_Base
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ec9d475e2bbb43c086a4f2d65dffa4a4, type: 3}
-  m_Name: so_Player (SwordManHero)
+  m_Name: so_Player_SwordManHero
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Player.PlayerDefinition
   _displayName: SwordMan Hero
   _moveSpeed: 5

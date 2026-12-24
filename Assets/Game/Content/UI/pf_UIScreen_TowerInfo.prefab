@@ -496,7 +496,7 @@ GameObject:
   - component: {fileID: 970005422232318070}
   - component: {fileID: 2554377819073204199}
   m_Layer: 0
-  m_Name: pf_UIScreen (Tower Info)
+  m_Name: pf_UIScreen_TowerInfo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

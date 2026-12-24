@@ -10,21 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 53b233ed1c85a4d4f846cfb5991f522c, type: 3}
-  m_Name: so_ParticleVFX (EnemyDeath)
+  m_Name: so_ParticleVFX_Blood
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Presentation.VFX.ParticleVFXDefinition
   _prewarm: 8
   _maxInstances: 64
   _overflow: 0
-  _particleCount: 24
-  _speedRange: {x: 1, y: 6}
-  _spread: 180
+  _particleCount: 16
+  _speedRange: {x: 2, y: 8}
+  _spread: 40
   _drag: 8
-  _sizeRange: {x: 0.1, y: 0.3}
-  _lifetimeRange: {x: 0.3, y: 0.6}
+  _sizeRange: {x: 0.06, y: 0.18}
+  _lifetimeRange: {x: 0.8, y: 1.6}
   _colourOverLifetime:
     serializedVersion: 2
-    key0: {r: 0.93333334, g: 0.32156864, b: 0.3254902, a: 1}
-    key1: {r: 0.93333334, g: 0.32156864, b: 0.3254902, a: 1}
+    key0: {r: 0.55, g: 0.02, b: 0.05, a: 1}
+    key1: {r: 0.55, g: 0.02, b: 0.05, a: 1}
     key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
@@ -54,4 +54,4 @@ MonoBehaviour:
   _material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   _sprite: {fileID: -2413806693520163455, guid: 5aed89a863a8490c8de11c27a2910c7c, type: 3}
   _sortingLayerName: Default
-  _sortingOrder: 2
+  _sortingOrder: 1
