@@ -18,12 +18,13 @@ namespace Assets.Game.Player
         private float _cooldownTimer;
         private float _hitboxTimer;
 
-        private readonly HashSet<DisplaceEnemy> _displacedThisAttack = new();
+        private readonly HashSet<IDamageable> _hitThisAttack = new();
 
         public bool CanAttack => enabled && _cooldownTimer <= 0f;
         public bool IsHitboxActive => _hitboxTimer > 0f;
         public Vector2 HitboxCenter => (Vector2)transform.position + _attackDirection * _definition.HitboxOffset;
         public Vector2 HitboxSize => _definition.HitboxSize;
+        public float Reach => _definition.HitboxOffset + _definition.HitboxSize.x * 0.5f;
         public float HitboxAngle => Vector2.SignedAngle(Vector2.right, _attackDirection);
 
         private void Awake()
@@ -67,7 +68,7 @@ namespace Assets.Game.Player
             _attackDirection = direction == Vector2.zero ? Vector2.right : direction.normalized;
             _cooldownTimer = _definition.AttackCooldown;
             _hitboxTimer = _definition.HitboxDuration;
-            _displacedThisAttack.Clear();
+            _hitThisAttack.Clear();
             PlaceHitbox();
             _hitbox.enabled = true;
 
@@ -95,9 +96,14 @@ namespace Assets.Game.Player
             if (!IsHitboxActive)
                 return;
 
-            DisplaceEnemy displaceEnemy = other.GetComponentInParent<DisplaceEnemy>();
-            if (displaceEnemy != null && _displacedThisAttack.Add(displaceEnemy))
-                displaceEnemy.Displace(transform.position);
+            IDamageable damageable = other.GetComponentInParent<IDamageable>();
+            if (damageable != null && _hitThisAttack.Add(damageable))
+                DealDamage(damageable);
+        }
+
+        private void DealDamage(IDamageable damageable)
+        {
+            damageable.TakeDamage(_definition.AttackDamage, transform.position);
         }
     }
 }

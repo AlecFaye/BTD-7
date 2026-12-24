@@ -606,6 +606,7 @@ GameObject:
   - component: {fileID: 644906497}
   - component: {fileID: 644906496}
   - component: {fileID: 644906495}
+  - component: {fileID: 644906498}
   m_Layer: 0
   m_Name: PoolManagers
   m_TagString: Untagged
@@ -613,6 +614,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &644906498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 644906494}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d5e4b9a2f772c642b254c49e0d68e76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Presentation.VFX.ParticleVFXManager
+  _prewarmDefinitions:
+  - {fileID: 11400000, guid: e297810dae1ef84499f77eda366bb29b, type: 2}
+  _dontDestroyOnLoad: 1
 --- !u!114 &644906495
 MonoBehaviour:
   m_ObjectHideFlags: 0

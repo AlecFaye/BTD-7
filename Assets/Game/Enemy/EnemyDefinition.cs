@@ -10,6 +10,12 @@ namespace Assets.Game.Enemy
 
         public string DisplayName => _displayName;
 
+        [Header("Health")]
+        [Tooltip("Hit points it starts with.")]
+        [SerializeField, Min(1)] private int _maxHealth = 10;
+
+        public int MaxHealth => _maxHealth;
+
         [Header("Movement")]
         [Tooltip("Top speed in units per second.")]
         [SerializeField, Min(0f)] private float _moveSpeed = 1.5f;
