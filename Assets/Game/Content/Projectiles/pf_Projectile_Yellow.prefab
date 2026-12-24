@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 5954257221597778553}
   - component: {fileID: 4860628017803907358}
   m_Layer: 0
-  m_Name: pf_Projectile (Yellow)
+  m_Name: pf_Projectile_Yellow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

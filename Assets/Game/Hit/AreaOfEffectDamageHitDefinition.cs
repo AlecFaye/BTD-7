@@ -13,7 +13,8 @@ namespace Assets.Game.Hit
 
         public override void Apply(GameObject target, GameObject instigator, Vector3 hitPoint)
         {
-            IEnumerable<IDamageable> allDamageables = Registry<IDamageable>.All;
+            // Copied because an enemy that dies leaves the registry while this loops over it.
+            List<IDamageable> allDamageables = new(Registry<IDamageable>.All);
             Vector3 targetPosition = target.transform.position;
 
             foreach (IDamageable damageable in allDamageables)

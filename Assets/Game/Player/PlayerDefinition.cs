@@ -25,6 +25,9 @@ namespace Assets.Game.Player
         public float Deceleration => _deceleration;
 
         [Header("Melee Attack")]
+        [Tooltip("Hit points an enemy loses each time an attack hits it.")]
+        [SerializeField, Min(1)] private int _attackDamage = 2;
+
         [Tooltip("Hitbox size in units. X is how far it reaches forward, Y is how wide it is.")]
         [SerializeField] private Vector2 _hitboxSize = new(1f, 1.5f);
 
@@ -37,6 +40,7 @@ namespace Assets.Game.Player
         [Tooltip("Seconds between attacks, counted from when the attack starts.")]
         [SerializeField, Min(0f)] private float _attackCooldown = 0.4f;
 
+        public int AttackDamage => _attackDamage;
         public Vector2 HitboxSize => _hitboxSize;
         public float HitboxOffset => _hitboxOffset;
         public float HitboxDuration => _hitboxDuration;
