@@ -1,4 +1,5 @@
 using Assets.Game.Core.Movement;
+using Assets.Game.Core.ResourceSystems;
 using Assets.Game.Core.Utilities;
 using Assets.Game.Player;
 using UnityEngine;
@@ -19,17 +20,28 @@ namespace Assets.Game.Enemy
         public EnemyState State { get; private set; } = EnemyState.Chase;
 
         private IMovable _movement;
+        private DisplaceEnemy _displaceEnemy;
+        private EnemyBleedVisual _bleedVisual;
+        private EnemyDeathVisual _deathVisual;
+        private EnemyHealthBar _healthBar;
         private float _displacedTimer;
+        private IntResourceSystem _health;
+
+        private bool IsDead => _health == null || _health.Current <= 0;
 
         private void Awake()
         {
             _movement = GetComponent<IMovable>();
+            _displaceEnemy = GetComponent<DisplaceEnemy>();
+            _bleedVisual = GetComponentInChildren<EnemyBleedVisual>();
+            _deathVisual = GetComponentInChildren<EnemyDeathVisual>();
+            _healthBar = GetComponentInChildren<EnemyHealthBar>();
 
             if (_movement == null)
                 Debug.LogWarning($"{nameof(EnemyController)}: no {nameof(IMovable)} found on this object, so it won't move.", this);
 
             if (_definition == null)
-                Debug.LogWarning($"{nameof(EnemyController)}: no {nameof(EnemyDefinition)} assigned, so displacement won't last.", this);
+                Debug.LogWarning($"{nameof(EnemyController)}: no {nameof(EnemyDefinition)} assigned, so it has 1 health and displacement won't last.", this);
         }
 
         private void Start()
@@ -44,6 +56,10 @@ namespace Assets.Game.Enemy
 
         private void OnEnable()
         {
+            _health = new IntResourceSystem(_definition != null ? _definition.MaxHealth : 1);
+            if (_healthBar != null)
+                _healthBar.Bind(_health);
+
             Registry<IDamageable>.TryAdd(this);
         }
 
@@ -77,9 +93,38 @@ namespace Assets.Game.Enemy
             State = EnemyState.Displaced;
         }
 
-        public void TakeDamage(int damage)
+        public void TakeDamage(int damage, Vector2? knockbackSource = null)
         {
+            HandleDamage(damage, knockbackSource);
+        }
 
+        private void HandleDamage(int damage, Vector2? knockbackSource)
+        {
+            if (IsDead || damage <= 0)
+                return;
+
+            _health.TryWithdraw(Mathf.Min(damage, _health.Current));
+
+            if (knockbackSource.HasValue)
+            {
+                if (_bleedVisual != null)
+                    _bleedVisual.Bleed((Vector2)transform.position - knockbackSource.Value);
+
+                if (_displaceEnemy != null)
+                    _displaceEnemy.Displace(knockbackSource.Value);
+            }
+
+            if (IsDead)
+                Die();
+        }
+
+        private void Die()
+        {
+            if (_deathVisual != null)
+                _deathVisual.PlayDeath();
+
+            // Deactivated rather than destroyed, because projectiles in flight still read this transform.
+            gameObject.SetActive(false);
         }
 
         public Transform GetTransform() => transform;

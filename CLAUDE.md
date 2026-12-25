@@ -27,6 +27,20 @@ public void SetDirection(Vector2 direction)
 
 Don't name a field after a member that `MonoBehaviour` or `Component` already has, such as `rigidbody`, `collider`, `renderer`, `camera`, `transform` or `name`. Use something like `_body` or `_spriteRenderer` instead.
 
+### File and folder names
+
+Never put spaces in file or folder names. Use PascalCase, and separate the prefix and any variant with underscores, without parentheses:
+
+| Instead of | Use |
+|---|---|
+| `so_Projectile (AOE).asset` | `so_Projectile_AOE.asset` |
+| `pf_UIScreen (Tower Info).prefab` | `pf_UIScreen_TowerInfo.prefab` |
+| `so_Hit_SingleTargetDamage 10.asset` | `so_Hit_SingleTargetDamage_10.asset` |
+
+Prefabs start with `pf_`, ScriptableObject assets with `so_` and sprites with `spr_`.
+
+When renaming an asset, rename it in the Unity Editor, or move its `.meta` file along with it so its GUID and every reference to it survive. Leave `Assets/TextMesh Pro/` as it is: it is an imported package that loads some of its files by path.
+
 ### Renaming serialized fields
 
 Unity stores `[SerializeField]` and public fields by name in scenes, prefabs and ScriptableObjects. Renaming one in code loses its saved value everywhere unless you keep the old name with `[FormerlySerializedAs]`:
