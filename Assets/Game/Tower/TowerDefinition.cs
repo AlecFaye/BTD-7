@@ -33,6 +33,8 @@ namespace Assets.Game.Tower
         public TargetingStrategyType[] AvailableTargetingStategies => _availableTargetingStrategies;
         public TowerTier[] Tiers => _tiers;
 
+        public int PlacementCost => _tiers.Length > 0 ? _tiers[0].UpgradeCost : 0;
+
         public bool HasNextTier(int current) => current + 1 < _tiers.Length;
     }
 }
