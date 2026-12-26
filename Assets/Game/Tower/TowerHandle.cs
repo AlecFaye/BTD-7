@@ -7,6 +7,8 @@ namespace Assets.Game.Tower
         private readonly TowerInstance _instance;
         private readonly int _generation;
 
+        public bool IsValid => _instance != null && _instance.Generation == _generation;
+
         internal TowerHandle(TowerInstance instance)
         {
             _instance = instance;
