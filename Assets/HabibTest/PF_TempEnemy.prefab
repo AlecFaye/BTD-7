@@ -144,7 +144,7 @@ MonoBehaviour:
   movement:
     follower:
       rotationSpeed: 600
-      speed: 3
+      speed: 6
       maxRotationSpeed: 720
       maxOnSpotRotationSpeed: 720
       slowdownTime: 0.5
