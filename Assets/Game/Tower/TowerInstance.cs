@@ -1,4 +1,5 @@
-﻿using Assets.Game.Core.Events;
+﻿using Assets.Game.Core.Economy;
+using Assets.Game.Core.Events;
 using Assets.Game.Core.Targeting;
 using Assets.Game.Core.Utilities;
 using Assets.Game.Enemy;
@@ -123,16 +124,29 @@ namespace Assets.Game.Tower
             if (_definition == null)
                 return;
 
+            bool hasUpgrade = _definition.HasNextTier(_currentTowerTierIndex);
+            TowerTier nextTier = hasUpgrade ? _definition.Tiers[_currentTowerTierIndex + 1] : _currentTowerTier;
+            int upgradeCost = hasUpgrade ? nextTier.UpgradeCost : 0;
+
             EventBus<SelectTowerEvent>.Raise(new()
             {
                 Name = _currentTowerTier.TierName,
                 Range = _currentTowerTier.Range,
                 Damage = _currentTowerTier.Damage,
+                FireRate = _currentTowerTier.FireRate,
                 CurrentTargetingStrategy = _currentTargetingStrategy,
                 AvailableTargetingStrategyList = _definition.AvailableTargetingStategies,
-                HasUpgrade = _definition.HasNextTier(_currentTowerTierIndex),
-                IsUpgradeable = true, // Check if has upgrade and has enough money
+                HasUpgrade = hasUpgrade,
+                IsUpgradeable = hasUpgrade && MoneyManager.Instance.CanAfford(upgradeCost),
+                UpgradeCost = upgradeCost,
+                NextName = nextTier.TierName,
+                NextDamage = nextTier.Damage,
+                NextRange = nextTier.Range,
+                NextFireRate = nextTier.FireRate,
                 IsSellable = true,
+                SellPrice = GetSellPrice(),
+                TotalSpent = GetTotalSpent(),
+                RefundRatio = _currentTowerTier.RefundRatio,
                 WorldPosition = _tower.gameObject.transform.position,
             });
 
@@ -153,6 +167,10 @@ namespace Assets.Game.Tower
             if (!_definition.HasNextTier(_currentTowerTierIndex))
                 return;
 
+            TowerTier nextTier = _definition.Tiers[_currentTowerTierIndex + 1];
+            if (!MoneyManager.Instance.TrySpend(nextTier.UpgradeCost))
+                return;
+
             _currentTowerTierIndex++;
             _currentTowerTier = _definition.Tiers[_currentTowerTierIndex];
 
@@ -163,9 +181,10 @@ namespace Assets.Game.Tower
 
         private void HandleTrySellTowerEvent(TrySellTowerEvent e)
         {
-            Stop();
+            int sellPrice = GetSellPrice();
 
-            // TODO: Sell tower for money
+            Stop();
+            MoneyManager.Instance.Add(sellPrice);
 
             EventBus<SellTowerSuccessEvent>.Raise(new());
         }
@@ -173,6 +192,24 @@ namespace Assets.Game.Tower
         private void HandleSetTargetStrategyEvent(SetTargetingStrategyEvent e)
         {
             _currentTargetingStrategy = e.TargetingStrategy;
+        }
+
+        #endregion
+
+        #region Economy
+
+        private int GetTotalSpent()
+        {
+            int total = 0;
+            for (int tierIndex = 0; tierIndex <= _currentTowerTierIndex; tierIndex++)
+                total += _definition.Tiers[tierIndex].UpgradeCost;
+
+            return total;
+        }
+
+        private int GetSellPrice()
+        {
+            return Mathf.FloorToInt(GetTotalSpent() * _currentTowerTier.RefundRatio);
         }
 
         #endregion

@@ -20,7 +20,7 @@ MonoBehaviour:
   _maxMoveSpeed: 10
   _maxHeight: 0.5
   _hitDefinitions:
-  - {fileID: 11400000, guid: 2e4db8315e5e9f34b8be87d845645821, type: 2}
+  - {fileID: 11400000, guid: 7b458a4190fb9a74e9cba1eb23a08505, type: 2}
   _trajectoryAnimationCurve:
     serializedVersion: 2
     m_Curve:
