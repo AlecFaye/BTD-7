@@ -27,13 +27,13 @@ TagManager:
   - 
   - 
   - 
+  - Buildable
   - 
+  - Walkable
   - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Blocked
+  - Test
+  - Test2
   - 
   - 
   - 
