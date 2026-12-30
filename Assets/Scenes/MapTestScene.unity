@@ -4402,8 +4402,8 @@ MonoBehaviour:
   tagNames:
   - Grass
   - Main Path
-  - Test
-  - Test2
+  - Brush Path
+  - Lava Path
   - 4
   - 5
   - 6
@@ -4871,7 +4871,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 11
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0.8018868, g: 0.23183405, b: 0.056737266, a: 1}
@@ -8619,6 +8619,22 @@ PrefabInstance:
     - target: {fileID: 2859350851035025410, guid: a0c0703dccaaf7c4a8ea774a5c16bf7e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8302647195510283703, guid: a0c0703dccaaf7c4a8ea774a5c16bf7e, type: 3}
+      propertyPath: managedSettings.pathfindingSettings.traversableTags
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 8302647195510283703, guid: a0c0703dccaaf7c4a8ea774a5c16bf7e, type: 3}
+      propertyPath: 'managedSettings.pathfindingSettings.tagCostMultipliers.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8302647195510283703, guid: a0c0703dccaaf7c4a8ea774a5c16bf7e, type: 3}
+      propertyPath: 'managedSettings.pathfindingSettings.tagCostMultipliers.Array.data[1]'
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8302647195510283703, guid: a0c0703dccaaf7c4a8ea774a5c16bf7e, type: 3}
+      propertyPath: 'managedSettings.pathfindingSettings.tagCostMultipliers.Array.data[2]'
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 8302647195510283704, guid: a0c0703dccaaf7c4a8ea774a5c16bf7e, type: 3}
       propertyPath: target
