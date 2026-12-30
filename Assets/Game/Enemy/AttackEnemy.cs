@@ -7,18 +7,18 @@ namespace Assets.Game.Enemy
     {
         private readonly IMovable _movement;
         private readonly ChaseEnemy _chaseEnemy;
-        private readonly EnemyMeleeAttack _meleeAttack;
+        private readonly EnemyAttack _attack;
 
-        public AttackEnemy(IMovable movement, ChaseEnemy chaseEnemy, EnemyMeleeAttack meleeAttack)
+        public AttackEnemy(IMovable movement, ChaseEnemy chaseEnemy, EnemyAttack attack)
         {
             _movement = movement;
             _chaseEnemy = chaseEnemy;
-            _meleeAttack = meleeAttack;
+            _attack = attack;
         }
 
         public void Attack(Transform player, bool canMove)
         {
-            _meleeAttack.TryAttack();
+            _attack.TryAttack();
 
             if (canMove)
                 _chaseEnemy.Chase(player);

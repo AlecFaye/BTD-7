@@ -126,6 +126,7 @@ GameObject:
   - component: {fileID: 8884512698632575307}
   - component: {fileID: 5315720486612035131}
   - component: {fileID: 5315720486612035151}
+  - component: {fileID: 5315720486612035161}
   m_Layer: 0
   m_Name: pf_Player
   m_TagString: Player
@@ -689,3 +690,16 @@ MonoBehaviour:
     _riseDistance: 0.5
     _popScale: 1.5
     _horizontalSpread: 0.2
+--- !u!114 &5315720486612035161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4410272985620193010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2241ad7d1fd2dc429dd49363561ec30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Player.PlayerAggro
+  _definition: {fileID: 11400000, guid: 7a01988a18084361987602ffae62d2f9, type: 2}
