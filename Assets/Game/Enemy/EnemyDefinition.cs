@@ -36,6 +36,28 @@ namespace Assets.Game.Enemy
 
         public float SightRange => _sightRange;
 
+        [Header("Attack")]
+        [Tooltip("Hit points the player loses each time this enemy hits them.")]
+        [SerializeField, Min(0)] private int _attackDamage = 1;
+
+        [Tooltip("How far the attack reaches past the edge of the enemy's collider, in units.")]
+        [SerializeField, Min(0f)] private float _attackRange = 0.2f;
+
+        [Tooltip("Seconds between attacks, counted from when the attack starts. It chases or idles in between.")]
+        [SerializeField, Min(0f)] private float _attackCooldown = 2f;
+
+        [Tooltip("Seconds it stays in the Attack state each time it attacks.")]
+        [SerializeField, Min(0f)] private float _attackDuration = 0.4f;
+
+        [Tooltip("Keeps chasing the player during an attack instead of standing still.")]
+        [SerializeField] private bool _canMoveWhileAttacking;
+
+        public int AttackDamage => _attackDamage;
+        public float AttackRange => _attackRange;
+        public float AttackCooldown => _attackCooldown;
+        public float AttackDuration => _attackDuration;
+        public bool CanMoveWhileAttacking => _canMoveWhileAttacking;
+
         [Header("Displacement")]
         [Tooltip("Seconds it moves away from the player after being hit, before it chases again.")]
         [SerializeField, Min(0f)] private float _displacedDuration = 0.4f;

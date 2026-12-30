@@ -18,6 +18,11 @@ MonoBehaviour:
   _acceleration: 20
   _deceleration: 10
   _sightRange: 2
+  _attackDamage: 1
+  _attackRange: 0.2
+  _attackCooldown: 2
+  _attackDuration: 0.4
+  _canMoveWhileAttacking: 0
   _displacedDuration: 0.02
   _displaceSpeed: 5
   _displaceAngleVariance: 20.9
