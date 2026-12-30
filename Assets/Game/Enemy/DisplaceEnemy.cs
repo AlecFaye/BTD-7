@@ -23,7 +23,8 @@ namespace Assets.Game.Enemy
 
         public void Displace(Vector2 sourcePosition)
         {
-            if (!enabled)
+            float resistance = _controller.Definition != null ? _controller.Definition.KnockbackResistance : 0f;
+            if (!enabled || resistance >= 1f)
                 return;
 
             Vector2 away = _movement.Position - sourcePosition;
@@ -33,7 +34,7 @@ namespace Assets.Game.Enemy
             float speed = _controller.Definition != null ? _controller.Definition.DisplaceSpeed : _movement.MaxSpeed;
 
             _controller.StartDisplaced();
-            _movement.Launch(direction * speed);
+            _movement.Launch(direction * speed * (1f - resistance));
 
             Debug.Log("enemy displaced", this);
         }

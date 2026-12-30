@@ -76,6 +76,11 @@ namespace Assets.Game.Player
             return true;
         }
 
+        public void Cancel()
+        {
+            EndAttack();
+        }
+
         private void PlaceHitbox()
         {
             _hitbox.transform.SetPositionAndRotation(HitboxCenter, Quaternion.Euler(0f, 0f, HitboxAngle));

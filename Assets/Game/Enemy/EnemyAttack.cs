@@ -16,11 +16,12 @@ namespace Assets.Game.Enemy
         private float _cooldownTimer;
         private float _attackTimer;
 
-        public bool IsAttacking => _attackTimer > 0f;
+        public virtual bool IsAttacking => _attackTimer > 0f;
         public bool CanAttack => enabled && _cooldownTimer <= 0f && IsPlayerInRange();
         public float Reach => _bodyCollider.bounds.extents.x + _definition.AttackRange;
 
         public virtual bool ShouldHoldPosition => false;
+        public virtual bool CanBeInterrupted => true;
 
         protected EnemyDefinition Definition => _definition;
 
@@ -47,7 +48,7 @@ namespace Assets.Game.Enemy
             Cancel();
         }
 
-        private void Update()
+        protected virtual void Update()
         {
             if (_cooldownTimer > 0f)
                 _cooldownTimer -= Time.deltaTime;
@@ -80,7 +81,7 @@ namespace Assets.Game.Enemy
             return true;
         }
 
-        public void Cancel()
+        public virtual void Cancel()
         {
             _attackTimer = 0f;
         }
@@ -94,6 +95,14 @@ namespace Assets.Game.Enemy
 
             ColliderDistance2D gap = _bodyCollider.Distance(_playerCollider);
             return gap.isValid && gap.distance <= _definition.AttackRange;
+        }
+
+        protected bool IsPlayerWithin(Vector2 center, float radius)
+        {
+            if (_playerCollider == null || !_playerCollider.isActiveAndEnabled)
+                return false;
+
+            return Vector2.Distance(_playerCollider.ClosestPoint(center), center) <= radius;
         }
     }
 }

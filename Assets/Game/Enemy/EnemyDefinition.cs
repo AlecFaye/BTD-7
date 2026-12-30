@@ -37,7 +37,7 @@ namespace Assets.Game.Enemy
         public float SightRange => _sightRange;
 
         [Header("Attack")]
-        [Tooltip("Hit points the player loses each time a melee attack hits them. Ranged attacks use the damage of their projectile instead.")]
+        [Tooltip("Hit points the player loses each time a melee or slam attack hits them. Ranged attacks use the damage of their projectile instead.")]
         [SerializeField, Min(0)] private int _attackDamage = 1;
 
         [Tooltip("How far the attack reaches past the edge of the enemy's collider, in units.")]
@@ -68,8 +68,12 @@ namespace Assets.Game.Enemy
         [Tooltip("Most degrees the push direction can turn left or right at random. 0 pushes straight away from the player.")]
         [SerializeField, Range(0f, 180f)] private float _displaceAngleVariance = 5f;
 
+        [Tooltip("How much of the push is ignored. 0 takes the full push, 1 can't be knocked back at all.")]
+        [SerializeField, Range(0f, 1f)] private float _knockbackResistance;
+
         public float DisplacedDuration => _displacedDuration;
         public float DisplaceSpeed => _displaceSpeed;
         public float DisplaceAngleVariance => _displaceAngleVariance;
+        public float KnockbackResistance => _knockbackResistance;
     }
 }
