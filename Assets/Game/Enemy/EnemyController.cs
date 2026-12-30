@@ -28,13 +28,15 @@ namespace Assets.Game.Enemy
         private IdleEnemy _idleEnemy;
         private ChaseEnemy _chaseEnemy;
         private AttackEnemy _attackEnemy;
-        private EnemyMeleeAttack _meleeAttack;
+        private EnemyAttack _attack;
         private DisplaceEnemy _displaceEnemy;
         private EnemyBleedVisual _bleedVisual;
         private EnemyDeathVisual _deathVisual;
         private DamageNumberVisual _damageNumberVisual;
         private HealthBar _healthBar;
         private Transform _player;
+        private PlayerAggro _playerAggro;
+        private bool _hasAggro;
         private float _displacedTimer;
         private IntResourceSystem _health;
 
@@ -48,8 +50,8 @@ namespace Assets.Game.Enemy
             _pathfinder = GetComponentInChildren<EnemyPathfinder>();
             _idleEnemy = new IdleEnemy(_movement, _pathfinder);
             _chaseEnemy = new ChaseEnemy(_movement, _pathfinder);
-            _meleeAttack = GetComponentInChildren<EnemyMeleeAttack>();
-            _attackEnemy = new AttackEnemy(_movement, _chaseEnemy, _meleeAttack);
+            _attack = GetComponentInChildren<EnemyAttack>();
+            _attackEnemy = new AttackEnemy(_movement, _chaseEnemy, _attack);
             _displaceEnemy = GetComponent<DisplaceEnemy>();
             _bleedVisual = GetComponentInChildren<EnemyBleedVisual>();
             _deathVisual = GetComponentInChildren<EnemyDeathVisual>();
@@ -70,7 +72,10 @@ namespace Assets.Game.Enemy
         {
             PlayerController player = FindAnyObjectByType<PlayerController>();
             if (player != null)
+            {
                 _player = player.transform;
+                _playerAggro = player.GetComponent<PlayerAggro>();
+            }
 
             if (_pathfinder != null)
                 _pathfinder.Configure(MoveSpeed, _stoppingDistance);
@@ -88,6 +93,7 @@ namespace Assets.Game.Enemy
         private void OnDisable()
         {
             Registry<IDamageable>.Remove(this);
+            LoseAggro();
             _displacedTimer = 0f;
             State = EnemyState.Idle;
         }
@@ -110,6 +116,7 @@ namespace Assets.Game.Enemy
                 return;
             }
 
+            UpdateAggro();
             State = GetNextState();
 
             switch (State)
@@ -118,7 +125,10 @@ namespace Assets.Game.Enemy
                     _attackEnemy.Attack(_player, _definition != null && _definition.CanMoveWhileAttacking);
                     break;
                 case EnemyState.Chase:
-                    _chaseEnemy.Chase(_player);
+                    if (_attack != null && _attack.ShouldHoldPosition)
+                        _movement.Stop();
+                    else
+                        _chaseEnemy.Chase(_player);
                     break;
                 default:
                     _idleEnemy.Idle(_finalTarget);
@@ -142,8 +152,8 @@ namespace Assets.Game.Enemy
             _displacedTimer = _definition != null ? _definition.DisplacedDuration : 0f;
             State = EnemyState.Displaced;
 
-            if (_meleeAttack != null)
-                _meleeAttack.Cancel();
+            if (_attack != null)
+                _attack.Cancel();
         }
 
         public void TakeDamage(int damage, Vector2? knockbackSource = null)
@@ -187,10 +197,26 @@ namespace Assets.Game.Enemy
 
         private EnemyState GetNextState()
         {
-            if (_meleeAttack != null && (_meleeAttack.IsAttacking || _meleeAttack.CanAttack))
+            if (_attack != null && (_attack.IsAttacking || (_hasAggro && _attack.CanAttack)))
                 return EnemyState.Attack;
 
-            return CanSeePlayer() ? EnemyState.Chase : EnemyState.Idle;
+            return _hasAggro ? EnemyState.Chase : EnemyState.Idle;
+        }
+
+        private void UpdateAggro()
+        {
+            if (!CanSeePlayer())
+                LoseAggro();
+            else if (!_hasAggro)
+                _hasAggro = _playerAggro == null || _playerAggro.TryTake();
+        }
+
+        private void LoseAggro()
+        {
+            if (_hasAggro && _playerAggro != null)
+                _playerAggro.Release();
+
+            _hasAggro = false;
         }
 
         private bool CanSeePlayer()

@@ -37,7 +37,7 @@ namespace Assets.Game.Enemy
         public float SightRange => _sightRange;
 
         [Header("Attack")]
-        [Tooltip("Hit points the player loses each time this enemy hits them.")]
+        [Tooltip("Hit points the player loses each time a melee attack hits them. Ranged attacks use the damage of their projectile instead.")]
         [SerializeField, Min(0)] private int _attackDamage = 1;
 
         [Tooltip("How far the attack reaches past the edge of the enemy's collider, in units.")]

@@ -16,6 +16,7 @@ MonoBehaviour:
   _maxHealth: 20
   _healthRegenPerSecond: 1
   _healthRegenDelay: 3
+  _maxAggro: 3
   _moveSpeed: 5
   _acceleration: 40
   _deceleration: 60

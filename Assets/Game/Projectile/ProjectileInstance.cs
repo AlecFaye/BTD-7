@@ -47,7 +47,7 @@ namespace Assets.Game.Projectile
             UpdateProjectilePosition(deltaTime);
 
             // The projectile is close enough to the target, so do something
-            if (Vector3.Distance(_controller.transform.position, _target.position) < _distanceToTargetToDestroyProjectile)
+            if (Vector2.Distance(_controller.transform.position, _target.position) < _distanceToTargetToDestroyProjectile)
             {
                 foreach (HitDefinition hitDefinition in _definition.HitDefinitions)
                     hitDefinition.Apply(_target.gameObject, _controller.gameObject, _controller.transform.position);

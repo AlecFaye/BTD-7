@@ -24,6 +24,12 @@ namespace Assets.Game.Player
         public float HealthRegenPerSecond => _healthRegenPerSecond;
         public float HealthRegenDelay => _healthRegenDelay;
 
+        [Header("Aggro")]
+        [Tooltip("Most enemies that can chase or attack the player at once. The rest ignore the player until one of them loses aggro or dies.")]
+        [SerializeField, Min(0)] private int _maxAggro = 3;
+
+        public int MaxAggro => _maxAggro;
+
         [Header("Movement")]
         [Tooltip("Top speed in units per second.")]
         [SerializeField, Min(0f)] private float _moveSpeed = 5f;
