@@ -1,6 +1,7 @@
 using System;
 using Assets.Game.Core.Movement;
 using Assets.Game.Platform.Inputs;
+using Assets.Game.Presentation.VFX;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -14,6 +15,9 @@ namespace Assets.Game.Player
 
         [SerializeField] private PlayerMeleeAttack _meleeAttack;
 
+        [Tooltip("Shown around the player's head only while they are stunned.")]
+        [SerializeField] private OrbitingStarsVisual _stunStars;
+
         [Tooltip("Camera used to turn the mouse position into a world position. Leave empty to use the main camera.")]
         [SerializeField] private Camera _aimCamera;
 
@@ -22,6 +26,8 @@ namespace Assets.Game.Player
         public PlayerState State { get; private set; } = PlayerState.Idle;
 
         private IMovable _movement;
+        private float _stunTimer;
+        private float _knockbackTimer;
 
         private void Awake()
         {
@@ -44,11 +50,19 @@ namespace Assets.Game.Player
             if (_movement != null)
                 _movement.Stop();
 
+            _stunTimer = 0f;
+            SetStunStarsVisible(false);
             SetState(PlayerState.Idle);
         }
 
         private void Update()
         {
+            if (State == PlayerState.Stunned)
+            {
+                UpdateStun();
+                return;
+            }
+
             if (State == PlayerState.Attack && _meleeAttack.IsHitboxActive)
                 return;
 
@@ -58,6 +72,42 @@ namespace Assets.Game.Player
             Vector2 moveInput = _input.Move;
             _movement.SetDirection(moveInput);
             SetState(moveInput != Vector2.zero ? PlayerState.Move : PlayerState.Idle);
+        }
+
+        public void Stun(Vector2 knockbackVelocity, float knockbackDuration, float stunDuration)
+        {
+            if (!isActiveAndEnabled || stunDuration <= 0f)
+                return;
+
+            if (_meleeAttack != null)
+                _meleeAttack.Cancel();
+
+            _stunTimer = stunDuration;
+            _knockbackTimer = knockbackDuration;
+            _movement.Launch(knockbackVelocity);
+            SetStunStarsVisible(true);
+            SetState(PlayerState.Stunned);
+        }
+
+        private void UpdateStun()
+        {
+            _stunTimer -= Time.deltaTime;
+            _knockbackTimer -= Time.deltaTime;
+
+            if (_knockbackTimer <= 0f || _stunTimer <= 0f)
+                _movement.SetDirection(Vector2.zero);
+
+            if (_stunTimer <= 0f)
+            {
+                SetStunStarsVisible(false);
+                SetState(PlayerState.Idle);
+            }
+        }
+
+        private void SetStunStarsVisible(bool isVisible)
+        {
+            if (_stunStars != null)
+                _stunStars.enabled = isVisible;
         }
 
         private bool TryStartAttack()

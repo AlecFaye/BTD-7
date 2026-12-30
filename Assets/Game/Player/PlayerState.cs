@@ -4,6 +4,7 @@ namespace Assets.Game.Player
     {
         Idle,
         Move,
-        Attack
+        Attack,
+        Stunned
     }
 }

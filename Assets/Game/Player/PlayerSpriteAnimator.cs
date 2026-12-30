@@ -23,6 +23,9 @@ namespace Assets.Game.Player
         [Tooltip("Played in the Attack state, restarting on every attack. Leave empty to keep showing the last frame.")]
         [SerializeField] private SpriteAnimationClip _attackClip;
 
+        [Tooltip("Played in the Stunned state. Leave empty to keep showing the last frame.")]
+        [SerializeField] private SpriteAnimationClip _stunnedClip;
+
         private SpriteAnimationClip _currentClip;
         private SpriteAnimationClip _sizedClip;
         private Vector3 _referenceScale;
@@ -76,6 +79,7 @@ namespace Assets.Game.Player
                 PlayerState.Idle => _idleClip,
                 PlayerState.Move => _moveClip,
                 PlayerState.Attack => _attackClip,
+                PlayerState.Stunned => _stunnedClip,
                 _ => null
             };
         }
@@ -99,7 +103,7 @@ namespace Assets.Game.Player
         private Vector2 FindLargestClipFrameSize()
         {
             Vector2 largest = Vector2.zero;
-            foreach (SpriteAnimationClip clip in new[] { _idleClip, _moveClip, _attackClip })
+            foreach (SpriteAnimationClip clip in new[] { _idleClip, _moveClip, _attackClip, _stunnedClip })
             {
                 if (clip != null)
                     largest = Vector2.Max(largest, clip.LargestFrameSize);

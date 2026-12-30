@@ -176,7 +176,7 @@ namespace Assets.Game.Enemy
                 if (_bleedVisual != null)
                     _bleedVisual.Bleed((Vector2)transform.position - knockbackSource.Value);
 
-                if (_displaceEnemy != null)
+                if (_displaceEnemy != null && (_attack == null || _attack.CanBeInterrupted))
                     _displaceEnemy.Displace(knockbackSource.Value);
             }
 
