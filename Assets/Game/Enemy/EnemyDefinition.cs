@@ -30,6 +30,12 @@ namespace Assets.Game.Enemy
         public float Acceleration => _acceleration;
         public float Deceleration => _deceleration;
 
+        [Header("Sight")]
+        [Tooltip("Chases the player while they are within this many units. Otherwise it heads for its final target.")]
+        [SerializeField, Min(0f)] private float _sightRange = 4f;
+
+        public float SightRange => _sightRange;
+
         [Header("Displacement")]
         [Tooltip("Seconds it moves away from the player after being hit, before it chases again.")]
         [SerializeField, Min(0f)] private float _displacedDuration = 0.4f;
