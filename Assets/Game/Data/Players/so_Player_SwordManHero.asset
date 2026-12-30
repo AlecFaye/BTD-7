@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: so_Player_SwordManHero
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Player.PlayerDefinition
   _displayName: SwordMan Hero
-  _maxHealth: 30
+  _maxHealth: 20
+  _healthRegenPerSecond: 1
+  _healthRegenDelay: 3
   _moveSpeed: 5
   _acceleration: 40
   _deceleration: 60
