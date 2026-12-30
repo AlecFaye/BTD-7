@@ -2,6 +2,7 @@ using Assets.Game.Core.Movement;
 using Assets.Game.Core.ResourceSystems;
 using Assets.Game.Core.Utilities;
 using Assets.Game.Player;
+using Assets.Game.Presentation.VFX;
 using Assets.Game.UI;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -26,9 +27,12 @@ namespace Assets.Game.Enemy
         private EnemyPathfinder _pathfinder;
         private IdleEnemy _idleEnemy;
         private ChaseEnemy _chaseEnemy;
+        private AttackEnemy _attackEnemy;
+        private EnemyMeleeAttack _meleeAttack;
         private DisplaceEnemy _displaceEnemy;
         private EnemyBleedVisual _bleedVisual;
         private EnemyDeathVisual _deathVisual;
+        private DamageNumberVisual _damageNumberVisual;
         private HealthBar _healthBar;
         private Transform _player;
         private float _displacedTimer;
@@ -44,9 +48,12 @@ namespace Assets.Game.Enemy
             _pathfinder = GetComponentInChildren<EnemyPathfinder>();
             _idleEnemy = new IdleEnemy(_movement, _pathfinder);
             _chaseEnemy = new ChaseEnemy(_movement, _pathfinder);
+            _meleeAttack = GetComponentInChildren<EnemyMeleeAttack>();
+            _attackEnemy = new AttackEnemy(_movement, _chaseEnemy, _meleeAttack);
             _displaceEnemy = GetComponent<DisplaceEnemy>();
             _bleedVisual = GetComponentInChildren<EnemyBleedVisual>();
             _deathVisual = GetComponentInChildren<EnemyDeathVisual>();
+            _damageNumberVisual = GetComponentInChildren<DamageNumberVisual>();
             _healthBar = GetComponentInChildren<HealthBar>();
 
             if (_movement == null)
@@ -103,12 +110,20 @@ namespace Assets.Game.Enemy
                 return;
             }
 
-            State = CanSeePlayer() ? EnemyState.Chase : EnemyState.Idle;
+            State = GetNextState();
 
-            if (State == EnemyState.Chase)
-                _chaseEnemy.Chase(_player);
-            else
-                _idleEnemy.Idle(_finalTarget);
+            switch (State)
+            {
+                case EnemyState.Attack:
+                    _attackEnemy.Attack(_player, _definition != null && _definition.CanMoveWhileAttacking);
+                    break;
+                case EnemyState.Chase:
+                    _chaseEnemy.Chase(_player);
+                    break;
+                default:
+                    _idleEnemy.Idle(_finalTarget);
+                    break;
+            }
         }
 
         private void OnDrawGizmosSelected()
@@ -126,6 +141,9 @@ namespace Assets.Game.Enemy
         {
             _displacedTimer = _definition != null ? _definition.DisplacedDuration : 0f;
             State = EnemyState.Displaced;
+
+            if (_meleeAttack != null)
+                _meleeAttack.Cancel();
         }
 
         public void TakeDamage(int damage, Vector2? knockbackSource = null)
@@ -139,6 +157,9 @@ namespace Assets.Game.Enemy
                 return;
 
             _health.TryWithdraw(Mathf.Min(damage, _health.Current));
+
+            if (_damageNumberVisual != null)
+                _damageNumberVisual.Show(damage);
 
             if (knockbackSource.HasValue)
             {
@@ -163,6 +184,14 @@ namespace Assets.Game.Enemy
         }
 
         public Transform GetTransform() => transform;
+
+        private EnemyState GetNextState()
+        {
+            if (_meleeAttack != null && (_meleeAttack.IsAttacking || _meleeAttack.CanAttack))
+                return EnemyState.Attack;
+
+            return CanSeePlayer() ? EnemyState.Chase : EnemyState.Idle;
+        }
 
         private bool CanSeePlayer()
         {

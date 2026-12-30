@@ -4,6 +4,7 @@ namespace Assets.Game.Enemy
     {
         Idle,
         Chase,
+        Attack,
         Displaced
     }
 }

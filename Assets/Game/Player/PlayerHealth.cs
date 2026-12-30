@@ -1,5 +1,6 @@
 using System;
 using Assets.Game.Core.ResourceSystems;
+using Assets.Game.Presentation.VFX;
 using Assets.Game.UI;
 using UnityEngine;
 
@@ -9,6 +10,7 @@ namespace Assets.Game.Player
     {
         [SerializeField] private PlayerDefinition _definition;
         [SerializeField] private HealthBar _healthBar;
+        [SerializeField] private DamageNumberVisual _damageNumberVisual;
 
         public event EventHandler OnDamaged = delegate { };
 
@@ -53,6 +55,10 @@ namespace Assets.Game.Player
             _health.TryWithdraw(Mathf.Min(damage, _health.Current));
             _regenDelayLeft = _definition != null ? _definition.HealthRegenDelay : 0f;
             _regenProgress = 0f;
+
+            if (_damageNumberVisual != null)
+                _damageNumberVisual.Show(damage);
+
             OnDamaged?.Invoke(this, EventArgs.Empty);
         }
     }
