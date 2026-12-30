@@ -3,6 +3,7 @@ using Assets.Game.Core.ResourceSystems;
 using Assets.Game.Core.Utilities;
 using Assets.Game.Player;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Assets.Game.Enemy
 {
@@ -10,28 +11,38 @@ namespace Assets.Game.Enemy
     {
         [SerializeField] private EnemyDefinition _definition;
 
-        [Tooltip("Leave empty to chase the player in the scene.")]
-        [SerializeField] private Transform _target;
+        [Tooltip("Where it heads while the player is out of sight. Leave empty to stand still until it sees the player.")]
+        [FormerlySerializedAs("_target")]
+        [SerializeField] private Transform _finalTarget;
 
         [Tooltip("Stops moving once this close to the target, in units.")]
         [SerializeField, Min(0f)] private float _stoppingDistance = 0.5f;
 
         public EnemyDefinition Definition => _definition;
-        public EnemyState State { get; private set; } = EnemyState.Chase;
+        public EnemyState State { get; private set; } = EnemyState.Idle;
 
         private IMovable _movement;
+        private EnemyPathfinder _pathfinder;
+        private IdleEnemy _idleEnemy;
+        private ChaseEnemy _chaseEnemy;
         private DisplaceEnemy _displaceEnemy;
         private EnemyBleedVisual _bleedVisual;
         private EnemyDeathVisual _deathVisual;
         private EnemyHealthBar _healthBar;
+        private Transform _player;
         private float _displacedTimer;
         private IntResourceSystem _health;
 
+        private float MoveSpeed => _definition != null ? _definition.MoveSpeed : 0f;
+        private float SightRange => _definition != null ? _definition.SightRange : 0f;
         private bool IsDead => _health == null || _health.Current <= 0;
 
         private void Awake()
         {
             _movement = GetComponent<IMovable>();
+            _pathfinder = GetComponentInChildren<EnemyPathfinder>();
+            _idleEnemy = new IdleEnemy(_movement, _pathfinder);
+            _chaseEnemy = new ChaseEnemy(_movement, _pathfinder);
             _displaceEnemy = GetComponent<DisplaceEnemy>();
             _bleedVisual = GetComponentInChildren<EnemyBleedVisual>();
             _deathVisual = GetComponentInChildren<EnemyDeathVisual>();
@@ -40,18 +51,21 @@ namespace Assets.Game.Enemy
             if (_movement == null)
                 Debug.LogWarning($"{nameof(EnemyController)}: no {nameof(IMovable)} found on this object, so it won't move.", this);
 
+            if (_pathfinder == null)
+                Debug.LogWarning($"{nameof(EnemyController)}: no {nameof(EnemyPathfinder)} found on a child object, so it can't follow a path.", this);
+
             if (_definition == null)
                 Debug.LogWarning($"{nameof(EnemyController)}: no {nameof(EnemyDefinition)} assigned, so it has 1 health and displacement won't last.", this);
         }
 
         private void Start()
         {
-            if (_target == null)
-            {
-                PlayerController player = FindAnyObjectByType<PlayerController>();
-                if (player != null)
-                    _target = player.transform;
-            }
+            PlayerController player = FindAnyObjectByType<PlayerController>();
+            if (player != null)
+                _player = player.transform;
+
+            if (_pathfinder != null)
+                _pathfinder.Configure(MoveSpeed, _stoppingDistance);
         }
 
         private void OnEnable()
@@ -67,7 +81,7 @@ namespace Assets.Game.Enemy
         {
             Registry<IDamageable>.Remove(this);
             _displacedTimer = 0f;
-            State = EnemyState.Chase;
+            State = EnemyState.Idle;
         }
 
         private void Update()
@@ -80,11 +94,31 @@ namespace Assets.Game.Enemy
                 _displacedTimer -= Time.deltaTime;
                 if (_displacedTimer > 0f)
                     return;
-
-                State = EnemyState.Chase;
             }
 
-            _movement.SetDirection(GetDirectionToTarget());
+            if (_pathfinder == null)
+            {
+                _movement.Stop();
+                return;
+            }
+
+            State = CanSeePlayer() ? EnemyState.Chase : EnemyState.Idle;
+
+            if (State == EnemyState.Chase)
+                _chaseEnemy.Chase(_player);
+            else
+                _idleEnemy.Idle(_finalTarget);
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.yellow;
+            Gizmos.DrawWireSphere(transform.position, SightRange);
+        }
+
+        public void SetFinalTarget(Transform finalTarget)
+        {
+            _finalTarget = finalTarget;
         }
 
         public void StartDisplaced()
@@ -129,13 +163,13 @@ namespace Assets.Game.Enemy
 
         public Transform GetTransform() => transform;
 
-        private Vector2 GetDirectionToTarget()
+        private bool CanSeePlayer()
         {
-            if (_target == null)
-                return Vector2.zero;
+            if (_player == null || !_player.gameObject.activeInHierarchy)
+                return false;
 
-            Vector2 toTarget = (Vector2)_target.position - _movement.Position;
-            return toTarget.sqrMagnitude > _stoppingDistance * _stoppingDistance ? toTarget.normalized : Vector2.zero;
+            Vector2 toPlayer = (Vector2)_player.position - _movement.Position;
+            return toPlayer.sqrMagnitude <= SightRange * SightRange;
         }
     }
 }

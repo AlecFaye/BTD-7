@@ -13,9 +13,11 @@ MonoBehaviour:
   m_Name: so_Enemy
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Enemy.EnemyDefinition
   _displayName: Basic Enemy
+  _maxHealth: 10
   _moveSpeed: 2
   _acceleration: 20
   _deceleration: 10
+  _sightRange: 2
   _displacedDuration: 0.02
   _displaceSpeed: 5
   _displaceAngleVariance: 20.9
