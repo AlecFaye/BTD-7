@@ -6,10 +6,13 @@ namespace Assets.Game.Enemy
     [RequireComponent(typeof(FollowerEntity), typeof(AIDestinationSetter))]
     public class EnemyPathfinder : MonoBehaviour
     {
-        public Vector2 DesiredVelocity { get; private set; }
+        public Vector2 DesiredDirection => _destinationSetter.target != null && _agent.maxSpeed > 0f
+            ? _desiredVelocity / _agent.maxSpeed
+            : Vector2.zero;
 
         private FollowerEntity _agent;
         private AIDestinationSetter _destinationSetter;
+        private Vector2 _desiredVelocity;
 
         private void Awake()
         {
@@ -25,7 +28,7 @@ namespace Assets.Game.Enemy
 
         private void OnDisable()
         {
-            DesiredVelocity = Vector2.zero;
+            _desiredVelocity = Vector2.zero;
             transform.localPosition = Vector3.zero;
         }
 
@@ -36,7 +39,7 @@ namespace Assets.Game.Enemy
                 return;
 
             Vector2 step = transform.position - transform.parent.position;
-            DesiredVelocity = step / Time.deltaTime;
+            _desiredVelocity = step / Time.deltaTime;
             transform.localPosition = Vector3.zero;
         }
 

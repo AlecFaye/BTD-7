@@ -23,12 +23,13 @@ namespace Assets.Game.Enemy
 
         private IMovable _movement;
         private EnemyPathfinder _pathfinder;
+        private IdleEnemy _idleEnemy;
+        private ChaseEnemy _chaseEnemy;
         private DisplaceEnemy _displaceEnemy;
         private EnemyBleedVisual _bleedVisual;
         private EnemyDeathVisual _deathVisual;
         private EnemyHealthBar _healthBar;
         private Transform _player;
-        private Transform _currentTarget;
         private float _displacedTimer;
         private IntResourceSystem _health;
 
@@ -40,6 +41,8 @@ namespace Assets.Game.Enemy
         {
             _movement = GetComponent<IMovable>();
             _pathfinder = GetComponentInChildren<EnemyPathfinder>();
+            _idleEnemy = new IdleEnemy(_movement, _pathfinder);
+            _chaseEnemy = new ChaseEnemy(_movement, _pathfinder);
             _displaceEnemy = GetComponent<DisplaceEnemy>();
             _bleedVisual = GetComponentInChildren<EnemyBleedVisual>();
             _deathVisual = GetComponentInChildren<EnemyDeathVisual>();
@@ -93,8 +96,18 @@ namespace Assets.Game.Enemy
                     return;
             }
 
-            UpdateTarget();
-            _movement.SetDirection(GetPathDirection());
+            if (_pathfinder == null)
+            {
+                _movement.Stop();
+                return;
+            }
+
+            State = CanSeePlayer() ? EnemyState.Chase : EnemyState.Idle;
+
+            if (State == EnemyState.Chase)
+                _chaseEnemy.Chase(_player);
+            else
+                _idleEnemy.Idle(_finalTarget);
         }
 
         private void OnDrawGizmosSelected()
@@ -150,16 +163,6 @@ namespace Assets.Game.Enemy
 
         public Transform GetTransform() => transform;
 
-        private void UpdateTarget()
-        {
-            bool canSeePlayer = CanSeePlayer();
-            State = canSeePlayer ? EnemyState.Chase : EnemyState.Idle;
-            _currentTarget = canSeePlayer ? _player : _finalTarget;
-
-            if (_pathfinder != null)
-                _pathfinder.SetTarget(_currentTarget);
-        }
-
         private bool CanSeePlayer()
         {
             if (_player == null || !_player.gameObject.activeInHierarchy)
@@ -167,14 +170,6 @@ namespace Assets.Game.Enemy
 
             Vector2 toPlayer = (Vector2)_player.position - _movement.Position;
             return toPlayer.sqrMagnitude <= SightRange * SightRange;
-        }
-
-        private Vector2 GetPathDirection()
-        {
-            if (_currentTarget == null || _pathfinder == null || MoveSpeed <= 0f)
-                return Vector2.zero;
-
-            return _pathfinder.DesiredVelocity / MoveSpeed;
         }
     }
 }
