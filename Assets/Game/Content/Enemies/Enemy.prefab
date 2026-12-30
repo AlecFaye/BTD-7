@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: -6714451318621181190}
   - component: {fileID: 3518204967731852214}
   - component: {fileID: 5920371846102938475}
+  - component: {fileID: 5315720486612035201}
   m_Layer: 7
   m_Name: Enemy
   m_TagString: Untagged
@@ -338,7 +339,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6aee60a416c478645aceb4464b45c04c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Enemy.EnemyHealthBar
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.UI.HealthBar
   _fill: {fileID: 7741820365519284122}
 --- !u!1 &7741820365519284111
 GameObject:
@@ -675,3 +676,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b58ebe5e2bbe2644878481d655faf2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Enemy.EnemyPathfinder
+--- !u!114 &5315720486612035201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2202903157980024611}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c30fe801091fda47b18c7dc14e2cdaf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Assets.Game.Enemy.EnemyAttack
+  _definition: {fileID: 11400000, guid: 3987229c0ad1aaa4b9fec1d805f06aa8, type: 2}

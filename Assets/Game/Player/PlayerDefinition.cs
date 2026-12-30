@@ -10,6 +10,20 @@ namespace Assets.Game.Player
 
         public string DisplayName => _displayName;
 
+        [Header("Health")]
+        [Tooltip("Hit points it starts with.")]
+        [SerializeField, Min(1)] private int _maxHealth = 10;
+
+        [Tooltip("Hit points regained per second. 0 turns regeneration off.")]
+        [SerializeField, Min(0f)] private float _healthRegenPerSecond = 1f;
+
+        [Tooltip("Seconds without taking damage before regeneration starts.")]
+        [SerializeField, Min(0f)] private float _healthRegenDelay = 3f;
+
+        public int MaxHealth => _maxHealth;
+        public float HealthRegenPerSecond => _healthRegenPerSecond;
+        public float HealthRegenDelay => _healthRegenDelay;
+
         [Header("Movement")]
         [Tooltip("Top speed in units per second.")]
         [SerializeField, Min(0f)] private float _moveSpeed = 5f;

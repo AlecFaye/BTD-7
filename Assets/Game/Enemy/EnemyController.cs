@@ -2,6 +2,7 @@ using Assets.Game.Core.Movement;
 using Assets.Game.Core.ResourceSystems;
 using Assets.Game.Core.Utilities;
 using Assets.Game.Player;
+using Assets.Game.UI;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -28,7 +29,7 @@ namespace Assets.Game.Enemy
         private DisplaceEnemy _displaceEnemy;
         private EnemyBleedVisual _bleedVisual;
         private EnemyDeathVisual _deathVisual;
-        private EnemyHealthBar _healthBar;
+        private HealthBar _healthBar;
         private Transform _player;
         private float _displacedTimer;
         private IntResourceSystem _health;
@@ -46,7 +47,7 @@ namespace Assets.Game.Enemy
             _displaceEnemy = GetComponent<DisplaceEnemy>();
             _bleedVisual = GetComponentInChildren<EnemyBleedVisual>();
             _deathVisual = GetComponentInChildren<EnemyDeathVisual>();
-            _healthBar = GetComponentInChildren<EnemyHealthBar>();
+            _healthBar = GetComponentInChildren<HealthBar>();
 
             if (_movement == null)
                 Debug.LogWarning($"{nameof(EnemyController)}: no {nameof(IMovable)} found on this object, so it won't move.", this);

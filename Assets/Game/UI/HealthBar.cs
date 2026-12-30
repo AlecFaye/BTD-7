@@ -1,9 +1,9 @@
 using Assets.Game.Core.ResourceSystems;
 using UnityEngine;
 
-namespace Assets.Game.Enemy
+namespace Assets.Game.UI
 {
-    public class EnemyHealthBar : MonoBehaviour
+    public class HealthBar : MonoBehaviour
     {
         [Tooltip("Shrinks towards its left edge as health drops. Its sprite needs a centred pivot and a width of 1 unit.")]
         [SerializeField] private Transform _fill;
